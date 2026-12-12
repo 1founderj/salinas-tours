@@ -36,8 +36,8 @@ export const en = {
         headline: "A Morning Beyond the Ordinary",
         subheadline:
           "A 4x4 journey to the salt flats, Andean wildlife and a breakfast surrounded by llamas and alpacas.",
-        alt: "A 4x4 vehicle on a rocky Andean track surrounded by stone formations",
-        image: images.heroStoneForest,
+        alt: "The Salinas salt lagoon framed by Andean volcanoes at sunrise",
+        image: images.heroSalar,
       },
       {
         label: "AREQUIPA · PERU",

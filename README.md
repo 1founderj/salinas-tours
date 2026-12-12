@@ -54,7 +54,7 @@ To add another language:
 
 ### Photos
 
-The ten original photos are still CDN pointers created with `lovable-assets` (`src/assets/*.asset.json`), served from `/__l5e/assets-v1/...`. They are **not** part of this repository. Before deploying outside Lovable, move the originals to `public/images/` and update `src/content/images.ts` (phase 2 of the plan).
+All ten photos (plus the logo) live in `public/images/` — optimized to max 2000 px, JPEG q82 — and are referenced only from `src/content/images.ts`. The originals were recovered from the legacy static site, so the site no longer depends on the Lovable CDN. `src/test/content.test.ts` verifies that every path exists on disk.
 
 ### Social preview image
 

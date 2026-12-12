@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { LanguageSwitch, useI18n } from "@/i18n/LanguageProvider";
 import { bookingLink } from "@/content/site";
-import logoAsset from "@/assets/lonko-hostel-logo.png.asset.json";
+import { images } from "@/content/images";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -53,7 +53,7 @@ export function Header() {
       <div className="mx-auto grid h-16 w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 sm:flex sm:justify-between sm:px-6">
         <a href="#top" className="flex min-w-0 items-center gap-3">
           <img
-            src={logoAsset.url}
+            src={images.logo}
             alt={tour.brand.logoAlt}
             width={40}
             height={40}

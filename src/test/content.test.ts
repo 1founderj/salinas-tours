@@ -1,5 +1,9 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 import { en } from "@/content/en";
+import { images } from "@/content/images";
 import { bookingLink, absoluteUrl, siteBaseUrl, siteConfig } from "@/content/site";
 
 // Official tour facts the owner confirmed — the site must never drift from these.
@@ -61,7 +65,7 @@ describe("official tour content", () => {
 });
 
 describe("photography", () => {
-  it("uses each of the 10 original photos exactly once, never a placeholder", () => {
+  it("uses each of the 10 local photos exactly once and the files exist", () => {
     const urls = [
       ...en.hero.slides.map((s) => s.image),
       en.intro.image,
@@ -73,9 +77,16 @@ describe("photography", () => {
     expect(urls).toHaveLength(10);
     expect(new Set(urls).size).toBe(10);
     for (const url of urls) {
-      expect(url).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(url).toMatch(/^\/images\/[a-z0-9-]+\.jpg$/);
       expect(url).not.toMatch(/placeholder/i);
+      const file = path.join(process.cwd(), "public", url.replace(/^\//, ""));
+      expect(existsSync(file), `missing photo: ${file}`).toBe(true);
     }
+  });
+
+  it("ships the logo locally", () => {
+    const file = path.join(process.cwd(), "public", images.logo.replace(/^\//, ""));
+    expect(existsSync(file), `missing logo: ${file}`).toBe(true);
   });
 });
 

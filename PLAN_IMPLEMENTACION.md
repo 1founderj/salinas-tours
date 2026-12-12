@@ -2,7 +2,7 @@
 
 **Proyecto:** landing page del tour «Salinas 4x4 Experience by Lonko Hostal» (Arequipa, Perú)
 **Fecha:** 2026-12-12
-**Estado:** 🟢 Fases técnicas 0, 3, 4 (código), 5 y 6 ejecutadas · 🟢 Reserva WhatsApp y dominio activos · 🟡 pendiente fotos, datos de contacto restantes y revisión de la traducción
+**Estado:** 🟢 Fases técnicas 0, 2, 3, 4 (código), 5 y 6 ejecutadas · 🟢 Reserva WhatsApp, dominio y fotos locales · 🟡 pendiente datos de contacto restantes y revisión de la traducción
 **Responsables:** Dev (código) · Dueño (datos, fotos, dominio)
 
 ---
@@ -12,7 +12,7 @@
 El sitio estaba terminado en diseño y contenido, pero no era lanzable por tres motivos:
 
 1. **El canal de reserva está desactivado**: `whatsappNumber` está vacío y todos los CTA muestran «coming soon».
-2. **Las fotos viven en el CDN de Lovable** (`/__l5e/assets-v1/...`), no en el repositorio. Fuera de Lovable dan 404.
+2. **Las fotos viven en el CDN de Lovable** (`/__l5e/assets-v1/...`), no en el repositorio. Fuera de Lovable dan 404. → **Resuelto**: recuperadas del sitio antiguo y servidas desde `public/images/`.
 3. **Faltaba SEO básico**: sin `og:image`, sin datos estructurados, sin canonical.
 
 En esta sesión se resolvió todo lo que no depende del dueño:
@@ -23,10 +23,10 @@ En esta sesión se resolvió todo lo que no depende del dueño:
 - **Dominio activo**: `https://www.tourlagunadesalinas.com` en canonical, OG, JSON-LD y sitemap.
 - Limpieza: 46 componentes shadcn sin uso y **121 paquetes** eliminados.
 - Accesibilidad: menú móvil, skip-link, foco visible, control de pausa del carrusel, `alt` descriptivos.
-- Tests ampliados de 13 a **23** y build de producción verificado con HTML renderizado.
+- Tests ampliados de 13 a **24** y build de producción verificado con HTML renderizado.
 - Español completo (`es.ts`, borrador para revisión del dueño), detección de navegador, persistencia y mensaje de WhatsApp por idioma.
 
-Queda **pendiente**: fotos originales, email/teléfono/redes, datos operativos del tour (desayuno, recogida, grupos), revisión de la traducción y páginas legales/analítica.
+Queda **pendiente**: email/teléfono/redes, datos operativos del tour (desayuno, recogida, grupos), revisión de la traducción y páginas legales/analítica.
 
 ---
 
@@ -51,9 +51,9 @@ Queda **pendiente**: fotos originales, email/teléfono/redes, datos operativos d
 | i18n          | **`en` + `es`** con detección, persistencia y paridad testeada | `src/content/index.ts`, `src/content/es.ts`   |
 | Reserva       | WhatsApp **activo** (`+51 967 747 733`) con mensaje por idioma | `src/content/site.ts`                         |
 | Contacto      | WhatsApp visible en el footer; email, teléfono y redes vacíos  | `src/content/site.ts`                         |
-| Fotos         | 10 punteros al CDN de Lovable, **0 archivos locales**          | `src/assets/*.asset.json`                     |
+| Fotos         | 10 fotos + logo locales en `public/images/`, sin CDN           | `src/content/images.ts`, `public/images/`     |
 | SEO           | `og:image` absoluta + JSON-LD + canonical + sitemap            | `src/routes/__root.tsx`, `public/sitemap.xml` |
-| Tests         | 4 archivos, **23 casos**                                       | `src/test/*`                                  |
+| Tests         | 4 archivos, **24 casos**                                       | `src/test/*`                                  |
 | Git           | Repositorio local, commit baseline `949d0fc`                   | `.git`                                        |
 | Dependencias  | Instaladas, **121 paquetes podados**                           | `node_modules`, `package.json`                |
 | Código muerto | **0** componentes UI sin uso                                   | `src/components/ui` eliminado                 |
@@ -62,7 +62,7 @@ Queda **pendiente**: fotos originales, email/teléfono/redes, datos operativos d
 
 | Comando         | Resultado                                                                                     |
 | --------------- | --------------------------------------------------------------------------------------------- |
-| `npm test`      | ✅ 4 archivos, 23 tests                                                                       |
+| `npm test`      | ✅ 4 archivos, 24 tests                                                                       |
 | `npm run build` | ✅ exit 0 (worker `salinas-4x4-experience`)                                                   |
 | `npm run lint`  | ✅ 0 errores, 1 warning (`LanguageProvider` exporta hook + componente)                        |
 | SSR renderizado | ✅ HTTP 200, canonical y `og:image` absolutas, `wa.me/51967747733`, sitemap y robots servidos |
@@ -91,16 +91,16 @@ Queda **pendiente**: fotos originales, email/teléfono/redes, datos operativos d
 
 **Aceptación:** ningún CTA deshabilitado (✅) y ningún «to be confirmed» que el dueño ya haya confirmado (pendiente).
 
-### Fase 2 — Fotos locales · 🔴 RIESGO DE PRODUCCIÓN · Dueño + Dev
+### Fase 2 — Fotos locales · ✅ Hecha
 
-- [ ] Descargar los 10 originales (o pedirlos) y guardarlos en `public/images/`.
-- [ ] Exportar `.webp` + `.avif` en 800 / 1400 / 2000 px.
-- [ ] Actualizar `src/content/images.ts` a rutas locales.
-- [ ] Añadir `srcSet`, `sizes`, `width`/`height` y `loading` en los `<img>`.
-- [ ] Cambiar el test de fotografía: de `/^\/__l5e\/assets-v1\//` a rutas locales.
-- [ ] Migrar logo y favicon; borrar los `.asset.json`.
+- [x] Recuperar los originales del repositorio antiguo (`legacy/assets`, `legacy/images`).
+- [x] Optimizar a máximo 2000 px y JPEG q82 en `public/images/`.
+- [x] Actualizar `src/content/images.ts` a rutas locales y el logo en header/footer.
+- [x] `4x4-stone-forest.jpg` no existía: el primer slide usa ahora `hero-salar.jpg` con su `alt` corregido.
+- [x] Test de fotografía: 10 rutas `/images/*.jpg` únicas y verificación de que cada archivo existe.
+- [x] Eliminar `src/assets/*.asset.json` y `placeholder.svg`.
 
-**Aceptación:** `dist` se ve completo sin peticiones a `__l5e`.
+**Aceptación:** todas las fotos se sirven desde el propio sitio (HTTP 200). ✅
 
 ### Fase 3 — SEO y compartibilidad · ✅ Hecha
 
@@ -166,10 +166,10 @@ Queda **pendiente**: fotos originales, email/teléfono/redes, datos operativos d
 
 | Riesgo                                  | Prob. | Impacto | Mitigación                                                |
 | --------------------------------------- | ----- | ------- | --------------------------------------------------------- |
-| Fotos 404 fuera de Lovable              | Alta  | Alto    | Fase 2 antes de cualquier despliegue externo              |
+| Fotos 404 fuera de Lovable              | Baja  | Bajo    | Resuelto: fotos locales en `public/images/`               |
 | Datos operativos del tour sin confirmar | Media | Medio   | Mantener «por confirmar»; no inventar precios ni horarios |
 | Cambios de copy rompen tests            | Media | Medio   | Regla 2: copy + test en el mismo commit                   |
-| Limpieza rompe build                    | Baja  | Medio   | Ya verificado con build y 23 tests                        |
+| Limpieza rompe build                    | Baja  | Medio   | Ya verificado con build y 24 tests                        |
 | Pérdida de historial en Lovable         | Baja  | Alto    | Nunca force-push / rebase (regla 3)                       |
 
 ---
@@ -178,7 +178,7 @@ Queda **pendiente**: fotos originales, email/teléfono/redes, datos operativos d
 
 1. `npm run test`, `npm run build` y `npm run lint` en verde.
 2. WhatsApp abre con mensaje pre-rellenado; email/teléfono visibles. (WhatsApp ✅, email/teléfono pendiente)
-3. Fotos servidas desde el propio sitio.
+3. Fotos servidas desde el propio sitio. ✅
 4. `og:image` absoluta y correcta al compartir en WhatsApp y redes. ✅
 5. Versión en español con `lang` correcto, selector persistente y traducción revisada por el dueño.
 6. Sin componentes ni dependencias sin usar.
@@ -189,28 +189,30 @@ Queda **pendiente**: fotos originales, email/teléfono/redes, datos operativos d
 
 ## 7. Bitácora de ejecución
 
-| Fecha      | Fase | Acción                                                                | Resultado |
-| ---------- | ---- | --------------------------------------------------------------------- | --------- |
-| 2026-12-12 | 0    | Plan creado y `git init` + baseline `949d0fc`                         | ✅        |
-| 2026-12-12 | 0    | Dependencias instaladas (526 paquetes)                                | ✅        |
-| 2026-12-12 | 0    | Baseline: 13 tests, build OK                                          | ✅        |
-| 2026-12-12 | 3    | `og:image` generada con `scripts/generate-og.py`                      | ✅        |
-| 2026-12-12 | 3    | OG/Twitter/canonical + JSON-LD en root e index                        | ✅        |
-| 2026-12-12 | 5    | 46 componentes UI y 14 dependencias eliminadas; poda de 121 paquetes  | ✅        |
-| 2026-12-12 | 5    | README y AGENTS.md actualizados al estado real                        | ✅        |
-| 2026-12-12 | 6    | Menú móvil, skip-link, foco, pausa del carrusel, alts                 | ✅        |
-| 2026-12-12 | 6    | 3 tests de humo nuevos (16 en total)                                  | ✅        |
-| 2026-12-12 | 4    | `es.ts` completo registrado; selector visible en SSR                  | ✅        |
-| 2026-12-12 | 4    | Detección de navegador + persistencia en `localStorage`               | ✅        |
-| 2026-12-12 | 4    | Mensaje de WhatsApp por idioma y `aria-label` traducidos              | ✅        |
-| 2026-12-12 | 4    | Test de paridad `en`/`es` + 4 tests nuevos (**20** en total)          | ✅        |
-| 2026-12-12 | —    | Build bilingüe y SSR verificado (200, «English»/«Español» en el HTML) | ✅        |
-| 2026-12-12 | —    | Build final exit 0 y SSR verificado (200, JSON-LD válido)             | ✅        |
-| 2026-12-12 | 1    | WhatsApp `+51 967 747 733` activado; CTA y footer enlazados           | ✅        |
-| 2026-12-12 | 7    | Dominio `https://www.tourlagunadesalinas.com` en `siteUrl`            | ✅        |
-| 2026-12-12 | 3    | Canonical, `og:url`, `og:image` y JSON-LD absolutos verificados       | ✅        |
-| 2026-12-12 | 3    | `sitemap.xml` y `robots.txt` con sitemap                              | ✅        |
-| 2026-12-12 | 1    | Test de reserva invertido + 3 tests nuevos (**23** en total)          | ✅        |
+| Fecha      | Fase | Acción                                                                      | Resultado |
+| ---------- | ---- | --------------------------------------------------------------------------- | --------- |
+| 2026-12-12 | 0    | Plan creado y `git init` + baseline `949d0fc`                               | ✅        |
+| 2026-12-12 | 0    | Dependencias instaladas (526 paquetes)                                      | ✅        |
+| 2026-12-12 | 0    | Baseline: 13 tests, build OK                                                | ✅        |
+| 2026-12-12 | 3    | `og:image` generada con `scripts/generate-og.py`                            | ✅        |
+| 2026-12-12 | 3    | OG/Twitter/canonical + JSON-LD en root e index                              | ✅        |
+| 2026-12-12 | 5    | 46 componentes UI y 14 dependencias eliminadas; poda de 121 paquetes        | ✅        |
+| 2026-12-12 | 5    | README y AGENTS.md actualizados al estado real                              | ✅        |
+| 2026-12-12 | 6    | Menú móvil, skip-link, foco, pausa del carrusel, alts                       | ✅        |
+| 2026-12-12 | 6    | 3 tests de humo nuevos (16 en total)                                        | ✅        |
+| 2026-12-12 | 4    | `es.ts` completo registrado; selector visible en SSR                        | ✅        |
+| 2026-12-12 | 4    | Detección de navegador + persistencia en `localStorage`                     | ✅        |
+| 2026-12-12 | 4    | Mensaje de WhatsApp por idioma y `aria-label` traducidos                    | ✅        |
+| 2026-12-12 | 4    | Test de paridad `en`/`es` + 4 tests nuevos (**20** en total)                | ✅        |
+| 2026-12-12 | —    | Build bilingüe y SSR verificado (200, «English»/«Español» en el HTML)       | ✅        |
+| 2026-12-12 | —    | Build final exit 0 y SSR verificado (200, JSON-LD válido)                   | ✅        |
+| 2026-12-12 | 1    | WhatsApp `+51 967 747 733` activado; CTA y footer enlazados                 | ✅        |
+| 2026-12-12 | 7    | Dominio `https://www.tourlagunadesalinas.com` en `siteUrl`                  | ✅        |
+| 2026-12-12 | 3    | Canonical, `og:url`, `og:image` y JSON-LD absolutos verificados             | ✅        |
+| 2026-12-12 | 3    | `sitemap.xml` y `robots.txt` con sitemap                                    | ✅        |
+| 2026-12-12 | 1    | Test de reserva invertido + 3 tests nuevos (**23** en total)                | ✅        |
+| 2026-12-12 | 2    | 10 fotos + logo recuperados de `legacy/` y servidos desde `public/images`   | ✅        |
+| 2026-12-12 | 2    | `images.ts` local, logo local, `src/assets` eliminado y tests de existencia | ✅        |
 
 ### Hallazgos del entorno
 
@@ -263,5 +265,5 @@ scripts/generate-og.py   → genera public/og.jpg
 6. ~~Dominio definitivo~~ → ✅ `https://www.tourlagunadesalinas.com`; falta decidir hosting (Lovable vs Cloudflare) y verificar en Search Console.
 7. ¿El español será idioma principal o secundario? (hoy `en` es el default SSR y el navegador decide).
 8. Revisar el borrador de traducción `src/content/es.ts` (estilo y nombres locales).
-9. Fotos originales en alta resolución.
+9. ~~Fotos originales en alta resolución~~ → ✅ recuperadas del repositorio antiguo; solo falta `4x4-stone-forest.jpg` (se sustituyó por `hero-salar.jpg`).
 10. Páginas legales (privacidad/términos) y analítica con consentimiento.

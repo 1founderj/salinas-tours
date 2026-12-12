@@ -62,7 +62,9 @@ describe("home page smoke tests", () => {
       "aria-pressed",
       "true",
     );
-    expect(screen.getByAltText(/4x4 vehicle on a rocky Andean track/i)).toBeInTheDocument();
+    expect(
+      screen.getByAltText(/Salinas salt lagoon framed by Andean volcanoes/i),
+    ).toBeInTheDocument();
   });
 
   it("switches the interface to Spanish and updates the document language", async () => {

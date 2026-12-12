@@ -1,6 +1,6 @@
 import { useI18n } from "@/i18n/LanguageProvider";
 import { bookingLink, siteConfig } from "@/content/site";
-import logoAsset from "@/assets/lonko-hostel-logo.png.asset.json";
+import { images } from "@/content/images";
 
 const NAV = [
   { href: "#experience", key: "journey" },
@@ -23,7 +23,7 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <span className="inline-flex shrink-0 rounded-full bg-saline p-0.5">
                 <img
-                  src={logoAsset.url}
+                  src={images.logo}
                   alt={tour.brand.logoAlt}
                   width={44}
                   height={44}

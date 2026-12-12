@@ -36,8 +36,8 @@ export const es: TourContent = {
         headline: "Una mañana fuera de lo común",
         subheadline:
           "Un viaje en 4x4 al salar, fauna andina y un desayuno rodeado de llamas y alpacas.",
-        alt: "Un vehículo 4x4 en un camino andino pedregoso rodeado de formaciones rocosas",
-        image: images.heroStoneForest,
+        alt: "La laguna de Salinas enmarcada por volcanes andinos al amanecer",
+        image: images.heroSalar,
       },
       {
         label: "AREQUIPA · PERÚ",
