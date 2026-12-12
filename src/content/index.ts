@@ -1,5 +1,7 @@
 import { en, type TourContent } from "./en";
 import { es } from "./es";
+import { fr } from "./fr";
+import { de } from "./de";
 
 export type { TourContent } from "./en";
 
@@ -14,11 +16,14 @@ export type TourLanguage = {
 /**
  * REGISTER LANGUAGES HERE.
  *
- * The first language is the default (server-rendered) one. The switcher
- * appears automatically once two or more languages are registered, and the
- * visitor's choice is persisted in localStorage.
+ * Spanish is the default language (first entry): it is what the server renders
+ * and what a first-time visitor sees. The visitor's choice is persisted in
+ * localStorage. Add a language by creating `src/content/<code>.ts`, registering
+ * it here and mirroring the keys — `src/test/i18n.test.ts` enforces parity.
  */
 export const languages: TourLanguage[] = [
-  { code: "en", label: "English", tour: en },
   { code: "es", label: "Español", tour: es },
+  { code: "en", label: "English", tour: en },
+  { code: "fr", label: "Français", tour: fr },
+  { code: "de", label: "Deutsch", tour: de },
 ];

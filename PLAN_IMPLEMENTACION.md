@@ -2,7 +2,7 @@
 
 **Proyecto:** landing page del tour «Salinas 4x4 Experience by Lonko Hostal» (Arequipa, Perú)
 **Fecha:** 2026-12-12
-**Estado:** 🟢 Fases técnicas 0, 2, 3, 4 (código), 5 y 6 ejecutadas · 🟢 Reserva WhatsApp, dominio y fotos locales · 🟡 pendiente datos de contacto restantes y revisión de la traducción
+**Estado:** 🟢 Fases técnicas 0, 2, 3, 4, 5 y 6 ejecutadas · 🟢 Reserva WhatsApp, dominio y fotos locales · 🟢 Español por defecto + EN/FR/DE con banderas · 🟡 pendiente datos de contacto restantes y revisión de traducciones
 **Responsables:** Dev (código) · Dueño (datos, fotos, dominio)
 
 ---
@@ -24,7 +24,7 @@ En esta sesión se resolvió todo lo que no depende del dueño:
 - Limpieza: 46 componentes shadcn sin uso y **121 paquetes** eliminados.
 - Accesibilidad: menú móvil, skip-link, foco visible, control de pausa del carrusel, `alt` descriptivos.
 - Tests ampliados de 13 a **24** y build de producción verificado con HTML renderizado.
-- Español completo (`es.ts`, borrador para revisión del dueño), detección de navegador, persistencia y mensaje de WhatsApp por idioma.
+- Español por defecto y traducciones completas a inglés, francés y alemán, con selector de banderas, persistencia y metadatos sincronizados.
 
 Queda **pendiente**: email/teléfono/redes, datos operativos del tour (desayuno, recogida, grupos), revisión de la traducción y páginas legales/analítica.
 
@@ -42,27 +42,27 @@ Queda **pendiente**: email/teléfono/redes, datos operativos del tour (desayuno,
 
 ## 3. Estado actual verificado (2026-12-12)
 
-| Área          | Estado                                                         | Evidencia                                     |
-| ------------- | -------------------------------------------------------------- | --------------------------------------------- |
-| Framework     | TanStack Start + React 19 + Tailwind 4                         | `package.json`, `vite.config.ts`              |
-| Rutas         | 1 sola (`/`)                                                   | `src/routes/index.tsx`                        |
-| Secciones     | 12 bloques completos                                           | `src/components/site/*`                       |
-| Copy          | Inglés centralizado, tono correcto                             | `src/content/en.ts`                           |
-| i18n          | **`en` + `es`** con detección, persistencia y paridad testeada | `src/content/index.ts`, `src/content/es.ts`   |
-| Reserva       | WhatsApp **activo** (`+51 967 747 733`) con mensaje por idioma | `src/content/site.ts`                         |
-| Contacto      | WhatsApp visible en el footer; email, teléfono y redes vacíos  | `src/content/site.ts`                         |
-| Fotos         | 10 fotos + logo locales en `public/images/`, sin CDN           | `src/content/images.ts`, `public/images/`     |
-| SEO           | `og:image` absoluta + JSON-LD + canonical + sitemap            | `src/routes/__root.tsx`, `public/sitemap.xml` |
-| Tests         | 4 archivos, **24 casos**                                       | `src/test/*`                                  |
-| Git           | Repositorio local, commit baseline `949d0fc`                   | `.git`                                        |
-| Dependencias  | Instaladas, **121 paquetes podados**                           | `node_modules`, `package.json`                |
-| Código muerto | **0** componentes UI sin uso                                   | `src/components/ui` eliminado                 |
+| Área          | Estado                                                                     | Evidencia                                     |
+| ------------- | -------------------------------------------------------------------------- | --------------------------------------------- |
+| Framework     | TanStack Start + React 19 + Tailwind 4                                     | `package.json`, `vite.config.ts`              |
+| Rutas         | 1 sola (`/`)                                                               | `src/routes/index.tsx`                        |
+| Secciones     | 12 bloques completos                                                       | `src/components/site/*`                       |
+| Copy          | Inglés centralizado, tono correcto                                         | `src/content/en.ts`                           |
+| i18n          | **ES (default) + EN + FR + DE**, banderas, persistencia y paridad testeada | `src/content/*.ts`, `src/content/index.ts`    |
+| Reserva       | WhatsApp **activo** (`+51 967 747 733`) con mensaje por idioma             | `src/content/site.ts`                         |
+| Contacto      | WhatsApp visible en el footer; email, teléfono y redes vacíos              | `src/content/site.ts`                         |
+| Fotos         | 10 fotos + logo locales en `public/images/`, sin CDN                       | `src/content/images.ts`, `public/images/`     |
+| SEO           | `og:image` absoluta + JSON-LD + canonical + sitemap                        | `src/routes/__root.tsx`, `public/sitemap.xml` |
+| Tests         | 4 archivos, **27 casos**                                                   | `src/test/*`                                  |
+| Git           | Repositorio local, commit baseline `949d0fc`                               | `.git`                                        |
+| Dependencias  | Instaladas, **121 paquetes podados**                                       | `node_modules`, `package.json`                |
+| Código muerto | **0** componentes UI sin uso                                               | `src/components/ui` eliminado                 |
 
 ### Verificación ejecutada
 
 | Comando         | Resultado                                                                                     |
 | --------------- | --------------------------------------------------------------------------------------------- |
-| `npm test`      | ✅ 4 archivos, 24 tests                                                                       |
+| `npm test`      | ✅ 4 archivos, 27 tests                                                                       |
 | `npm run build` | ✅ exit 0 (worker `salinas-4x4-experience`)                                                   |
 | `npm run lint`  | ✅ 0 errores, 1 warning (`LanguageProvider` exporta hook + componente)                        |
 | SSR renderizado | ✅ HTTP 200, canonical y `og:image` absolutas, `wa.me/51967747733`, sitemap y robots servidos |
@@ -114,15 +114,16 @@ Queda **pendiente**: email/teléfono/redes, datos operativos del tour (desayuno,
 
 **Aceptación:** validar con Sharing Debugger y Rich Results Test cuando el dominio esté desplegado. ✅ en local
 
-### Fase 4 — Español · 🟢 Hecha (pendiente revisión del dueño)
+### Fase 4 — Internacionalización (ES/EN/FR/DE) · ✅ Hecha (pendiente revisión nativa)
 
-- [x] `document.documentElement.lang` sigue al idioma activo.
-- [x] `es.ts` completo y registrado en `content/index.ts`; el selector aparece solo con 2+ idiomas.
-- [x] Persistencia en `localStorage` + detección de navegador; default `en` (SSR estable, sin parpadeo de hidratación).
-- [x] Mensaje pre-rellenado de WhatsApp y `aria-label` (`nav.*`, `hero.*`) traducidos.
-- [x] Test de paridad estructural `en`/`es`, sin cadenas vacías y con los hechos oficiales intactos.
-- [ ] **Revisión humana de la traducción** (borrador generado; el dueño puede ajustar estilo).
-- [ ] `hreflang` + canonical por idioma: requiere URL por locale (`/es`) y dominio; hoy el idioma es estado en cliente.
+- [x] **Español como idioma por defecto** (SSR y primera visita).
+- [x] Traducciones completas a inglés, francés y alemán en `src/content/{en,fr,de}.ts`.
+- [x] Selector con banderas SVG propias (España, Reino Unido, Francia, Alemania) y código de idioma.
+- [x] Persistencia en `localStorage`; `document.title`, meta description, `og:locale` y `<html lang>` siguen al idioma activo.
+- [x] Mensaje de WhatsApp, `alt`, `aria-label` y etiquetas de controles traducidos por idioma.
+- [x] Tests de paridad estructural de las 4 lenguas, sin cadenas vacías, con hechos oficiales y mismas fotos.
+- [ ] **Revisión nativa de francés y alemán** (borradores generados).
+- [ ] `hreflang` + canonical por idioma: requiere URL por locale (`/es`, `/en`, `/fr`, `/de`); hoy el idioma es estado en cliente.
 
 **Aceptación:** selector visible, `lang` correcto, sin recarga. ✅
 
@@ -169,7 +170,7 @@ Queda **pendiente**: email/teléfono/redes, datos operativos del tour (desayuno,
 | Fotos 404 fuera de Lovable              | Baja  | Bajo    | Resuelto: fotos locales en `public/images/`               |
 | Datos operativos del tour sin confirmar | Media | Medio   | Mantener «por confirmar»; no inventar precios ni horarios |
 | Cambios de copy rompen tests            | Media | Medio   | Regla 2: copy + test en el mismo commit                   |
-| Limpieza rompe build                    | Baja  | Medio   | Ya verificado con build y 24 tests                        |
+| Limpieza rompe build                    | Baja  | Medio   | Ya verificado con build y 27 tests                        |
 | Pérdida de historial en Lovable         | Baja  | Alto    | Nunca force-push / rebase (regla 3)                       |
 
 ---
@@ -180,7 +181,7 @@ Queda **pendiente**: email/teléfono/redes, datos operativos del tour (desayuno,
 2. WhatsApp abre con mensaje pre-rellenado; email/teléfono visibles. (WhatsApp ✅, email/teléfono pendiente)
 3. Fotos servidas desde el propio sitio. ✅
 4. `og:image` absoluta y correcta al compartir en WhatsApp y redes. ✅
-5. Versión en español con `lang` correcto, selector persistente y traducción revisada por el dueño.
+5. Interfaz en español por defecto, con EN/FR/DE, `lang` correcto, selector persistente y traducciones revisadas.
 6. Sin componentes ni dependencias sin usar.
 7. Lighthouse móvil ≥ 90 en rendimiento y ≥ 95 en accesibilidad.
 8. Páginas legales y política de cancelación accesibles.
@@ -213,6 +214,9 @@ Queda **pendiente**: email/teléfono/redes, datos operativos del tour (desayuno,
 | 2026-12-12 | 1    | Test de reserva invertido + 3 tests nuevos (**23** en total)                | ✅        |
 | 2026-12-12 | 2    | 10 fotos + logo recuperados de `legacy/` y servidos desde `public/images`   | ✅        |
 | 2026-12-12 | 2    | `images.ts` local, logo local, `src/assets` eliminado y tests de existencia | ✅        |
+| 2026-12-12 | 4    | Español como idioma por defecto + EN/FR/DE completos                        | ✅        |
+| 2026-12-12 | 4    | Selector con banderas SVG y metadatos sincronizados por idioma              | ✅        |
+| 2026-12-12 | 4    | Tests de paridad de 4 lenguas (**27** en total)                             | ✅        |
 
 ### Hallazgos del entorno
 
@@ -244,7 +248,10 @@ npm.cmd run dev          # vite dev
 
 ```
 src/content/en.ts        → todo el copy del sitio (inglés)
-src/content/es.ts        → copy en español (borrador revisable)
+src/content/es.ts        → copy en español (idioma por defecto)
+src/content/en.ts        → copy en inglés
+src/content/fr.ts        → copy en francés
+src/content/de.ts        → copy en alemán
 src/content/site.ts      → WhatsApp, email, teléfono, redes, siteUrl
 src/content/images.ts    → única fuente de verdad de las fotos
 src/content/index.ts     → registro de idiomas
@@ -263,7 +270,7 @@ scripts/generate-og.py   → genera public/og.jpg
 4. Precio del desayuno y de las aguas termales.
 5. Tarifas en USD, niños y tour privado.
 6. ~~Dominio definitivo~~ → ✅ `https://www.tourlagunadesalinas.com`; falta decidir hosting (Lovable vs Cloudflare) y verificar en Search Console.
-7. ¿El español será idioma principal o secundario? (hoy `en` es el default SSR y el navegador decide).
-8. Revisar el borrador de traducción `src/content/es.ts` (estilo y nombres locales).
+7. ~~¿El español será idioma principal o secundario?~~ → ✅ Español es el idioma por defecto; validar el orden ES/EN/FR/DE.
+8. Revisar las traducciones `fr.ts` y `de.ts` (y ajustar `es.ts`/`en.ts` si hace falta).
 9. ~~Fotos originales en alta resolución~~ → ✅ recuperadas del repositorio antiguo; solo falta `4x4-stone-forest.jpg` (se sustituyó por `hero-salar.jpg`).
 10. Páginas legales (privacidad/términos) y analítica con consentimiento.

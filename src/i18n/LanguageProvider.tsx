@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { languages, type TourContent, type TourLanguage } from "@/content";
+import { Flag } from "@/components/site/Flag";
+import { cn } from "@/lib/utils";
 
 type I18nValue = {
   /** Copy of the active language. */
@@ -17,33 +19,32 @@ function isRegistered(code: string): boolean {
   return languages.some((language) => language.code === code);
 }
 
-/** Stored choice first, then the browser language, then the default. */
-function detectLanguage(): string | null {
+/** Only a previously chosen language is restored; the default is Spanish. */
+function storedLanguage(): string | null {
   if (typeof window === "undefined") return null;
   try {
     const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (stored && isRegistered(stored)) return stored;
+    return stored && isRegistered(stored) ? stored : null;
   } catch {
-    // Storage can be blocked (private mode); fall through to the browser language.
+    // Storage can be blocked (private mode); keep the default language.
+    return null;
   }
-  const preferred = window.navigator.language?.slice(0, 2).toLowerCase();
-  return preferred && isRegistered(preferred) ? preferred : null;
 }
 
 /**
- * Minimal i18n provider. The whole copy lives in `src/content/<lang>.ts`,
- * so translating the site means adding one file and registering it in
- * `src/content/index.ts` — no component changes needed.
+ * Minimal i18n provider: Spanish is the default language, the visitor's choice
+ * is persisted, and `<html lang>` plus the document metadata follow it.
+ * Copy lives in `src/content/<lang>.ts` and is registered in `src/content/index.ts`.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [code, setCodeState] = useState(languages[0]?.code ?? "en");
+  const [code, setCodeState] = useState(languages[0]?.code ?? "es");
   const current = languages.find((language) => language.code === code) ?? languages[0];
 
-  // Restore the visitor's preference after hydration: the server renders the default language.
+  // Restore the visitor's saved choice after hydration; SSR always renders Spanish.
   useEffect(() => {
-    const detected = detectLanguage();
-    if (!detected) return;
-    setCodeState((value) => (value === detected ? value : detected));
+    const stored = storedLanguage();
+    if (!stored) return;
+    setCodeState((value) => (value === stored ? value : stored));
   }, []);
 
   const setCode = useCallback((next: string) => {
@@ -55,11 +56,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Keep <html lang> in sync with the active language (SEO + screen readers).
+  // Keep the document in sync with the active language (SEO + screen readers).
   useEffect(() => {
-    if (current && typeof document !== "undefined") {
-      document.documentElement.lang = current.code;
-    }
+    if (!current || typeof document === "undefined") return;
+    document.documentElement.lang = current.code;
+    document.title = current.tour.meta.title;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (description) description.content = current.tour.meta.description;
+    const ogLocale = document.querySelector<HTMLMetaElement>('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.content = localeTag(current.code);
   }, [current]);
 
   if (!current) throw new Error("No language registered in src/content/index.ts");
@@ -71,29 +76,53 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 }
 
+function localeTag(code: string): string {
+  switch (code) {
+    case "en":
+      return "en_US";
+    case "fr":
+      return "fr_FR";
+    case "de":
+      return "de_DE";
+    default:
+      return "es_PE";
+  }
+}
+
 export function useI18n(): I18nValue {
   const ctx = useContext(I18nContext);
   if (!ctx) throw new Error("useI18n must be used inside <LanguageProvider>");
   return ctx;
 }
 
-/** Renders a language switcher; hidden until 2+ languages are registered. */
+/** Flag-based language switcher; hidden until 2+ languages are registered. */
 export function LanguageSwitch({ className }: { className?: string }) {
-  const { code, setCode, languages: langs } = useI18n();
+  const { code, setCode, languages: langs, tour } = useI18n();
   if (langs.length < 2) return null;
+
   return (
-    <div className={className} role="group" aria-label="Language">
-      {langs.map((l) => (
+    <div
+      className={cn("flex items-center gap-1", className)}
+      role="group"
+      aria-label={tour.nav.languageLabel}
+    >
+      {langs.map((language) => (
         <button
-          key={l.code}
+          key={language.code}
           type="button"
-          onClick={() => setCode(l.code)}
-          aria-pressed={l.code === code}
-          className={`px-2 py-1 text-xs font-semibold tracking-widest uppercase transition-colors ${
-            l.code === code ? "opacity-100" : "opacity-50 hover:opacity-80"
-          }`}
+          onClick={() => setCode(language.code)}
+          aria-pressed={language.code === code}
+          aria-label={language.label}
+          title={language.label}
+          className={cn(
+            "flex items-center gap-1 rounded-full px-1.5 py-1 transition-all",
+            language.code === code
+              ? "opacity-100 ring-1 ring-current"
+              : "opacity-55 hover:opacity-90",
+          )}
         >
-          {l.label}
+          <Flag code={language.code} className="h-3 w-[18px] rounded-[2px] ring-1 ring-black/10" />
+          <span className="text-[10px] font-bold tracking-widest uppercase">{language.code}</span>
         </button>
       ))}
     </div>

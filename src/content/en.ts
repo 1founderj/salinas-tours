@@ -17,6 +17,11 @@ export const en = {
     tourName: "Salinas — Breakfast with Llamas and Alpacas",
     logoAlt: "Lonko Hostal logo",
   },
+  meta: {
+    title: "Salinas 4x4 Experience — 4x4 Tour to the Salinas Salt Lagoon from Arequipa",
+    description:
+      "A 4x4 morning tour from Arequipa to the Laguna de Salinas: breakfast with llamas and alpacas, Andean flamingos and the Caccahuasi viewpoint. S/ 90 per person.",
+  },
   nav: {
     journey: "The Journey",
     landscape: "The Landscape",
@@ -28,6 +33,7 @@ export const en = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     skipToContent: "Skip to content",
+    languageLabel: "Language",
   },
   hero: {
     slides: [
@@ -55,6 +61,7 @@ export const en = {
     scrollHint: "Scroll to explore",
     pauseSlideshow: "Pause slideshow",
     playSlideshow: "Play slideshow",
+    showSlide: "Show slide {current} of {total}: {title}",
   },
   intro: {
     label: "THE EXPERIENCE",

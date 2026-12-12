@@ -16,7 +16,7 @@ import { absoluteUrl, siteBaseUrl } from "@/content/site";
 
 const OG_IMAGE = absoluteUrl("/og.jpg");
 const OG_IMAGE_ALT =
-  "Salinas 4x4 Experience — a 4x4 tour to the Salinas salt lagoon from Arequipa, Peru";
+  "Salinas 4x4 Experience — tour 4x4 a la laguna de Salinas desde Arequipa, Perú";
 const CANONICAL_URL = siteBaseUrl() ? absoluteUrl("/") : "";
 
 function NotFoundComponent() {
@@ -84,21 +84,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Salinas 4x4 Experience by Lonko Hostal" },
+      { title: "Salinas 4x4 Experience de Lonko Hostal" },
       {
         name: "description",
         content:
-          "A premium 4x4 morning tour from Arequipa to the Salinas salt lagoon: breakfast with llamas and alpacas, flamingos and Andean volcanoes.",
+          "Tour 4x4 de una mañana desde Arequipa a la laguna de Salinas: desayuno con llamas y alpacas, flamencos andinos y volcanes.",
       },
-      { property: "og:title", content: "Salinas 4x4 Experience by Lonko Hostal" },
+      { property: "og:title", content: "Salinas 4x4 Experience de Lonko Hostal" },
       {
         property: "og:description",
         content:
-          "A premium 4x4 morning tour from Arequipa to the Salinas salt lagoon: breakfast with llamas and alpacas, flamingos and Andean volcanoes.",
+          "Tour 4x4 de una mañana desde Arequipa a la laguna de Salinas: desayuno con llamas y alpacas, flamencos andinos y volcanes.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Salinas 4x4 Experience" },
-      { property: "og:locale", content: "en_US" },
+      { property: "og:locale", content: "es_PE" },
+      { property: "og:locale:alternate", content: "en_US" },
+      { property: "og:locale:alternate", content: "fr_FR" },
+      { property: "og:locale:alternate", content: "de_DE" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -138,7 +141,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <HeadContent />
       </head>

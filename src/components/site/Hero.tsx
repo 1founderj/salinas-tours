@@ -5,6 +5,13 @@ import { cn } from "@/lib/utils";
 
 const ROTATE_MS = 7000;
 
+function slideLabel(template: string, current: number, total: number, title: string): string {
+  return template
+    .replace("{current}", String(current))
+    .replace("{total}", String(total))
+    .replace("{title}", title);
+}
+
 export function Hero() {
   const { tour } = useI18n();
   const slides = tour.hero.slides;
@@ -95,7 +102,7 @@ export function Hero() {
             key={slide.headline}
             type="button"
             aria-pressed={i === active}
-            aria-label={`Show slide ${i + 1} of ${slides.length}: ${slide.headline}`}
+            aria-label={slideLabel(tour.hero.showSlide, i + 1, slides.length, slide.headline)}
             onClick={() => setActive(i)}
             className="group flex h-9 w-9 items-center justify-center rounded-full"
           >

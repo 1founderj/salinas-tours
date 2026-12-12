@@ -13,7 +13,7 @@ function renderWithI18n(ui: ReactElement) {
 
 beforeEach(() => {
   window.localStorage?.clear();
-  document.documentElement.lang = "en";
+  document.documentElement.lang = "es";
 });
 
 describe("home page smoke tests", () => {
@@ -22,7 +22,7 @@ describe("home page smoke tests", () => {
 
     expect(screen.getByText("SALINAS 4x4 EXPERIENCE")).toBeInTheDocument();
 
-    const bookLinks = screen.getAllByRole("link", { name: /book now/i });
+    const bookLinks = screen.getAllByRole("link", { name: /reservar ahora/i });
     expect(bookLinks.length).toBeGreaterThan(0);
     for (const link of bookLinks) {
       expect(link.getAttribute("href")).toContain("https://wa.me/51967747733");
@@ -40,12 +40,12 @@ describe("home page smoke tests", () => {
   it("opens and closes the mobile navigation panel", async () => {
     renderWithI18n(<Header />);
 
-    const toggle = screen.getByRole("button", { name: /open menu/i });
+    const toggle = screen.getByRole("button", { name: /abrir menú/i });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
 
     fireEvent.click(toggle);
 
-    expect(await screen.findByRole("button", { name: /close menu/i })).toHaveAttribute(
+    expect(await screen.findByRole("button", { name: /cerrar menú/i })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
@@ -56,24 +56,31 @@ describe("home page smoke tests", () => {
     renderWithI18n(<Hero />);
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "A Morning Beyond the Ordinary",
+      "Una mañana fuera de lo común",
     );
-    expect(screen.getByRole("button", { name: /show slide 1 of 2/i })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /mostrar diapositiva 1 de 2/i })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
-    expect(
-      screen.getByAltText(/Salinas salt lagoon framed by Andean volcanoes/i),
-    ).toBeInTheDocument();
+    expect(screen.getByAltText(/laguna de salinas enmarcada por volcanes/i)).toBeInTheDocument();
   });
 
-  it("switches the interface to Spanish and updates the document language", async () => {
+  it("offers all four languages with flags", () => {
     renderWithI18n(<Header />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Español" }));
+    for (const label of ["Español", "English", "Français", "Deutsch"]) {
+      expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
+    }
+  });
 
-    expect(await screen.findByText("El recorrido")).toBeInTheDocument();
-    expect(document.documentElement.lang).toBe("es");
-    expect(screen.getByRole("link", { name: "Reservar ahora" })).toBeInTheDocument();
+  it("switches the interface to English and updates the document language", async () => {
+    renderWithI18n(<Header />);
+
+    fireEvent.click(screen.getByRole("button", { name: "English" }));
+
+    expect(await screen.findByText("The Journey")).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.title).toContain("Salinas 4x4 Experience");
+    expect(screen.getByRole("link", { name: "Book now" })).toBeInTheDocument();
   });
 });

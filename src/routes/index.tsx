@@ -14,14 +14,14 @@ import { FinalCta } from "@/components/site/FinalCta";
 import { Footer } from "@/components/site/Footer";
 import { StickyBookBar } from "@/components/site/StickyBookBar";
 import { SkipLink } from "@/components/site/SkipLink";
-import { en } from "@/content/en";
+import { es } from "@/content/es";
 import { absoluteUrl } from "@/content/site";
 
-const TOUR_PRICE = en.pricing.price.replace(/[^\d.]/g, "");
+const TOUR_PRICE = es.pricing.price.replace(/[^\d.]/g, "");
 
 /**
  * Schema.org data for search engines and AI crawlers.
- * Built from the same content file as the page, so price and FAQ never drift.
+ * Built from the default (Spanish) content file, so price and FAQ never drift.
  */
 function structuredData() {
   return {
@@ -30,14 +30,14 @@ function structuredData() {
       {
         "@type": "TouristTrip",
         "@id": absoluteUrl("/#tour"),
-        name: `${en.brand.name} — ${en.brand.tourName}`,
-        description: en.footer.tagline,
+        name: `${es.brand.name} — ${es.brand.tourName}`,
+        description: es.footer.tagline,
         image: absoluteUrl("/og.jpg"),
-        touristType: ["Nature lovers", "Photographers", "Small groups"],
+        touristType: ["Amantes de la naturaleza", "Fotógrafos", "Grupos pequeños"],
         itinerary: {
           "@type": "ItemList",
-          numberOfItems: en.journey.steps.length,
-          itemListElement: en.journey.steps.map((step, index) => ({
+          numberOfItems: es.journey.steps.length,
+          itemListElement: es.journey.steps.map((step, index) => ({
             "@type": "ListItem",
             position: index + 1,
             name: step.title,
@@ -58,7 +58,7 @@ function structuredData() {
       {
         "@type": "FAQPage",
         "@id": absoluteUrl("/#faq"),
-        mainEntity: en.faq.items.map((item) => ({
+        mainEntity: es.faq.items.map((item) => ({
           "@type": "Question",
           name: item.q,
           acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -72,21 +72,19 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Salinas 4x4 Experience — 4x4 Tour to the Salinas Salt Lagoon from Arequipa",
+        title: es.meta.title,
       },
       {
         name: "description",
-        content:
-          "A 4x4 morning tour from Arequipa to the Laguna de Salinas: breakfast with llamas and alpacas, Andean flamingos and the Caccahuasi viewpoint. S/ 90 per person.",
+        content: es.meta.description,
       },
       {
         property: "og:title",
-        content: "Salinas 4x4 Experience — 4x4 Tour to the Salinas Salt Lagoon from Arequipa",
+        content: es.meta.title,
       },
       {
         property: "og:description",
-        content:
-          "A 4x4 morning tour from Arequipa to the Laguna de Salinas: breakfast with llamas and alpacas, Andean flamingos and the Caccahuasi viewpoint. S/ 90 per person.",
+        content: es.meta.description,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

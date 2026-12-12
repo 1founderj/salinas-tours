@@ -28,23 +28,27 @@ npm run format    # Prettier write
 
 ## Editing the site
 
-| What                      | Where                                             |
-| ------------------------- | ------------------------------------------------- |
-| All copy (English)        | `src/content/en.ts`                               |
-| All copy (Spanish)        | `src/content/es.ts` (draft, pending owner review) |
-| Contact, WhatsApp, domain | `src/content/site.ts`                             |
-| Photos                    | `src/content/images.ts`                           |
-| Language registry         | `src/content/index.ts`                            |
-| Sections                  | `src/components/site/*`                           |
-| SEO / head tags           | `src/routes/__root.tsx`, `src/routes/index.tsx`   |
+| What                      | Where                                           |
+| ------------------------- | ----------------------------------------------- |
+| All copy (Spanish)        | `src/content/es.ts` — **default language**      |
+| All copy (English)        | `src/content/en.ts`                             |
+| All copy (French)         | `src/content/fr.ts`                             |
+| All copy (German)         | `src/content/de.ts`                             |
+| Contact, WhatsApp, domain | `src/content/site.ts`                           |
+| Photos                    | `src/content/images.ts`                         |
+| Language registry         | `src/content/index.ts`                          |
+| Sections                  | `src/components/site/*`                         |
+| SEO / head tags           | `src/routes/__root.tsx`, `src/routes/index.tsx` |
 
 **Never hardcode user-facing strings in components** and never invent contact data, prices or schedules: unknown facts stay as "to be confirmed" until the owner confirms them.
 
 ### Languages
 
-English (`en`) is the default and is what the server renders. Spanish (`es`) is registered as a draft translation; the switcher appears automatically because there are two languages. The visitor's choice is stored in `localStorage` and, on the first visit, the browser language decides when it matches a registered locale. `<html lang>` follows the active language.
+**Spanish (`es`) is the default**: it is what the server renders and what a first-time visitor sees. English (`en`), French (`fr`) and German (`de`) are also registered. The switcher shows a small inline SVG flag plus the language code for each one (no emoji flags — Windows does not render them).
 
-Because the language is client state on a single URL, `hreflang`/per-locale canonical tags need URL-based locales (`/es`) — still pending.
+The visitor's choice is stored in `localStorage`; `<html lang>`, `document.title`, the meta description and `og:locale` follow the active language. Translations in `fr`/`de` are drafts pending a native review.
+
+Because the language is client state on a single URL, `hreflang`/per-locale canonical tags need URL-based locales (`/es`, `/en`, …) — still pending.
 
 To add another language:
 

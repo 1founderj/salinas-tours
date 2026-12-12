@@ -17,6 +17,11 @@ export const es: TourContent = {
     tourName: "Salinas — Desayuno con llamas y alpacas",
     logoAlt: "Logo de Lonko Hostal",
   },
+  meta: {
+    title: "Salinas 4x4 Experience — Tour 4x4 a la laguna de Salinas desde Arequipa",
+    description:
+      "Tour de una mañana en 4x4 desde Arequipa a la laguna de Salinas: desayuno con llamas y alpacas, flamencos andinos y mirador de Caccahuasi. S/ 90 por persona.",
+  },
   nav: {
     journey: "El recorrido",
     landscape: "El paisaje",
@@ -28,6 +33,7 @@ export const es: TourContent = {
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     skipToContent: "Ir al contenido",
+    languageLabel: "Idioma",
   },
   hero: {
     slides: [
@@ -55,6 +61,7 @@ export const es: TourContent = {
     scrollHint: "Desliza para explorar",
     pauseSlideshow: "Pausar presentación",
     playSlideshow: "Reproducir presentación",
+    showSlide: "Mostrar diapositiva {current} de {total}: {title}",
   },
   intro: {
     label: "LA EXPERIENCIA",
