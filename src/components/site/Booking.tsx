@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 export function Booking() {
   const { tour } = useI18n();
   const { booking } = tour;
-  const link = bookingLink();
+  const link = bookingLink(booking.whatsappMessage);
 
   return (
     <section id="booking" className="bg-altiplano py-20 text-saline sm:py-28">

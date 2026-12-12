@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
@@ -9,6 +9,11 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 function renderWithI18n(ui: ReactElement) {
   return render(<LanguageProvider>{ui}</LanguageProvider>);
 }
+
+beforeEach(() => {
+  window.localStorage?.clear();
+  document.documentElement.lang = "en";
+});
 
 describe("home page smoke tests", () => {
   it("renders the brand and a booking entry point in the header", () => {
@@ -44,5 +49,15 @@ describe("home page smoke tests", () => {
       "true",
     );
     expect(screen.getByAltText(/4x4 vehicle on a rocky Andean track/i)).toBeInTheDocument();
+  });
+
+  it("switches the interface to Spanish and updates the document language", async () => {
+    renderWithI18n(<Header />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Español" }));
+
+    expect(await screen.findByText("El recorrido")).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe("es");
+    expect(screen.getByRole("link", { name: "Reservar ahora" })).toBeInTheDocument();
   });
 });

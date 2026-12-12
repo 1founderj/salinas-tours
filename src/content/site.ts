@@ -51,10 +51,13 @@ export function absoluteUrl(path: string): string {
  * Until `whatsappNumber` is set, the link is disabled and the UI
  * shows an honest "coming soon" state instead of a fake button.
  */
-export function bookingLink(): { href: string; enabled: boolean } {
+export function bookingLink(message: string = siteConfig.whatsappMessage): {
+  href: string;
+  enabled: boolean;
+} {
   if (!siteConfig.whatsappNumber) {
     return { href: "#booking", enabled: false };
   }
-  const text = encodeURIComponent(siteConfig.whatsappMessage);
+  const text = encodeURIComponent(message);
   return { href: `https://wa.me/${siteConfig.whatsappNumber}?text=${text}`, enabled: true };
 }

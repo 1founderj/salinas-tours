@@ -27,22 +27,29 @@ npm run format    # Prettier write
 
 ## Editing the site
 
-| What | Where |
-| --- | --- |
-| All copy (English) | `src/content/en.ts` |
-| Contact, WhatsApp, domain | `src/content/site.ts` |
-| Photos | `src/content/images.ts` |
-| Language registry | `src/content/index.ts` |
-| Sections | `src/components/site/*` |
-| SEO / head tags | `src/routes/__root.tsx`, `src/routes/index.tsx` |
+| What                      | Where                                             |
+| ------------------------- | ------------------------------------------------- |
+| All copy (English)        | `src/content/en.ts`                               |
+| All copy (Spanish)        | `src/content/es.ts` (draft, pending owner review) |
+| Contact, WhatsApp, domain | `src/content/site.ts`                             |
+| Photos                    | `src/content/images.ts`                           |
+| Language registry         | `src/content/index.ts`                            |
+| Sections                  | `src/components/site/*`                           |
+| SEO / head tags           | `src/routes/__root.tsx`, `src/routes/index.tsx`   |
 
 **Never hardcode user-facing strings in components** and never invent contact data, prices or schedules: unknown facts stay as "to be confirmed" until the owner confirms them.
 
-### Adding a language
+### Languages
 
-1. Copy `src/content/en.ts` to `src/content/es.ts` and translate every string (keep the object shape).
+English (`en`) is the default and is what the server renders. Spanish (`es`) is registered as a draft translation; the switcher appears automatically because there are two languages. The visitor's choice is stored in `localStorage` and, on the first visit, the browser language decides when it matches a registered locale. `<html lang>` follows the active language.
+
+Because the language is client state on a single URL, `hreflang`/per-locale canonical tags need URL-based locales (`/es`) — pending along with the final domain.
+
+To add another language:
+
+1. Copy `src/content/en.ts` to `src/content/<code>.ts` and translate every string (keep the object shape).
 2. Register it in `src/content/index.ts`.
-3. The language switcher appears automatically with two or more languages.
+3. `src/test/i18n.test.ts` checks that every translation mirrors the English structure and keeps the official tour facts.
 
 ### Photos
 

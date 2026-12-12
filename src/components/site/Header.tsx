@@ -34,7 +34,7 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  const booking = bookingLink();
+  const booking = bookingLink(tour.booking.whatsappMessage);
   const solid = scrolled || menuOpen;
   const bookHref = booking.enabled ? booking.href : "#booking";
   const bookTarget = booking.enabled

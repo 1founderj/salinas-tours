@@ -2,7 +2,7 @@
 
 **Proyecto:** landing page del tour «Salinas 4x4 Experience by Lonko Hostal» (Arequipa, Perú)
 **Fecha:** 2026-12-12
-**Estado:** 🟢 Fases técnicas 0, 3, 5 y 6 ejecutadas · 🟡 pendiente de datos del dueño y fotos locales
+**Estado:** 🟢 Fases técnicas 0, 3, 4 (código), 5 y 6 ejecutadas · 🟡 pendiente de datos del dueño, fotos y revisión de la traducción
 **Responsables:** Dev (código) · Dueño (datos, fotos, dominio)
 
 ---
@@ -21,9 +21,10 @@ En esta sesión se resolvió todo lo que no depende del dueño:
 - SEO completo: `og:image` generada, tarjetas OG/Twitter, JSON-LD `TouristTrip` + `Offer` + `FAQPage`, canonical condicionado al dominio.
 - Limpieza: 46 componentes shadcn sin uso y **121 paquetes** eliminados.
 - Accesibilidad: menú móvil, skip-link, foco visible, control de pausa del carrusel, `alt` descriptivos.
-- Tests ampliados de 13 a **16** y build de producción verificado con HTML renderizado.
+- Tests ampliados de 13 a **20** y build de producción verificado con HTML renderizado.
+- Español completo (`es.ts`, borrador para revisión del dueño), detección de navegador, persistencia y mensaje de WhatsApp por idioma.
 
-Queda **bloqueado por el dueño**: número de WhatsApp, datos de contacto, fotos originales, dominio y traducción al español.
+Queda **bloqueado por el dueño**: número de WhatsApp, datos de contacto, fotos originales, dominio y revisión de la traducción.
 
 ---
 
@@ -39,29 +40,29 @@ Queda **bloqueado por el dueño**: número de WhatsApp, datos de contacto, fotos
 
 ## 3. Estado actual verificado (2026-12-12)
 
-| Área | Estado | Evidencia |
-| --- | --- | --- |
-| Framework | TanStack Start + React 19 + Tailwind 4 | `package.json`, `vite.config.ts` |
-| Rutas | 1 sola (`/`) | `src/routes/index.tsx` |
-| Secciones | 12 bloques completos | `src/components/site/*` |
-| Copy | Inglés centralizado, tono correcto | `src/content/en.ts` |
-| i18n | Andamiaje listo, **solo `en` registrado** | `src/content/index.ts` |
-| Reserva | WhatsApp **deshabilitado** (número vacío) | `src/content/site.ts` |
-| Contacto | Email, teléfono y redes vacíos | `src/content/site.ts` |
-| Fotos | 10 punteros al CDN de Lovable, **0 archivos locales** | `src/assets/*.asset.json` |
-| SEO | `og:image` + JSON-LD + canonical condicionado | `src/routes/__root.tsx`, `src/routes/index.tsx` |
-| Tests | 3 archivos, **16 casos** | `src/test/*` |
-| Git | Repositorio local, commit baseline `949d0fc` | `.git` |
-| Dependencias | Instaladas, **121 paquetes podados** | `node_modules`, `package.json` |
-| Código muerto | **0** componentes UI sin uso | `src/components/ui` eliminado |
+| Área          | Estado                                                         | Evidencia                                       |
+| ------------- | -------------------------------------------------------------- | ----------------------------------------------- |
+| Framework     | TanStack Start + React 19 + Tailwind 4                         | `package.json`, `vite.config.ts`                |
+| Rutas         | 1 sola (`/`)                                                   | `src/routes/index.tsx`                          |
+| Secciones     | 12 bloques completos                                           | `src/components/site/*`                         |
+| Copy          | Inglés centralizado, tono correcto                             | `src/content/en.ts`                             |
+| i18n          | **`en` + `es`** con detección, persistencia y paridad testeada | `src/content/index.ts`, `src/content/es.ts`     |
+| Reserva       | WhatsApp **deshabilitado** (número vacío)                      | `src/content/site.ts`                           |
+| Contacto      | Email, teléfono y redes vacíos                                 | `src/content/site.ts`                           |
+| Fotos         | 10 punteros al CDN de Lovable, **0 archivos locales**          | `src/assets/*.asset.json`                       |
+| SEO           | `og:image` + JSON-LD + canonical condicionado                  | `src/routes/__root.tsx`, `src/routes/index.tsx` |
+| Tests         | 4 archivos, **20 casos**                                       | `src/test/*`                                    |
+| Git           | Repositorio local, commit baseline `949d0fc`                   | `.git`                                          |
+| Dependencias  | Instaladas, **121 paquetes podados**                           | `node_modules`, `package.json`                  |
+| Código muerto | **0** componentes UI sin uso                                   | `src/components/ui` eliminado                   |
 
 ### Verificación ejecutada
 
-| Comando | Resultado |
-| --- | --- |
-| `npm test` | ✅ 3 archivos, 16 tests |
-| `npm run build` | ✅ exit 0 (worker `salinas-4x4-experience`) |
-| `npm run lint` | ✅ 0 errores, 1 warning (`LanguageProvider` exporta hook + componente) |
+| Comando         | Resultado                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------ |
+| `npm test`      | ✅ 4 archivos, 20 tests                                                                                |
+| `npm run build` | ✅ exit 0 (worker `salinas-4x4-experience`)                                                            |
+| `npm run lint`  | ✅ 0 errores, 1 warning (`LanguageProvider` exporta hook + componente)                                 |
 | SSR renderizado | ✅ HTTP 200, 50 KB, `lang="en"`, JSON-LD válido (90 PEN, 10 FAQ, 6 paradas), `og.jpg` 200 `image/jpeg` |
 
 ---
@@ -110,15 +111,17 @@ Queda **bloqueado por el dueño**: número de WhatsApp, datos de contacto, fotos
 
 **Aceptación:** validar con Sharing Debugger y Rich Results Test cuando exista dominio.
 
-### Fase 4 — Español · 🟡 Pendiente (traducción del dueño)
+### Fase 4 — Español · 🟢 Hecha (pendiente revisión del dueño)
 
 - [x] `document.documentElement.lang` sigue al idioma activo.
-- [ ] Duplicar `en.ts` → `es.ts` y registrar en `content/index.ts`.
-- [ ] Persistencia en `localStorage` + detección de navegador; default `en`.
-- [ ] Traducir mensaje pre-rellenado de WhatsApp y `aria-label` (`nav.*`, `hero.*`).
-- [ ] `hreflang` + canonical por idioma.
+- [x] `es.ts` completo y registrado en `content/index.ts`; el selector aparece solo con 2+ idiomas.
+- [x] Persistencia en `localStorage` + detección de navegador; default `en` (SSR estable, sin parpadeo de hidratación).
+- [x] Mensaje pre-rellenado de WhatsApp y `aria-label` (`nav.*`, `hero.*`) traducidos.
+- [x] Test de paridad estructural `en`/`es`, sin cadenas vacías y con los hechos oficiales intactos.
+- [ ] **Revisión humana de la traducción** (borrador generado; el dueño puede ajustar estilo).
+- [ ] `hreflang` + canonical por idioma: requiere URL por locale (`/es`) y dominio; hoy el idioma es estado en cliente.
 
-**Aceptación:** selector visible, `lang` correcto, sin recarga.
+**Aceptación:** selector visible, `lang` correcto, sin recarga. ✅
 
 ### Fase 5 — Limpieza de código muerto · ✅ Hecha
 
@@ -157,14 +160,14 @@ Queda **bloqueado por el dueño**: número de WhatsApp, datos de contacto, fotos
 
 ## 5. Matriz de riesgos
 
-| Riesgo | Prob. | Impacto | Mitigación |
-| --- | --- | --- | --- |
-| Fotos 404 fuera de Lovable | Alta | Alto | Fase 2 antes de cualquier despliegue externo |
-| Dueño no entrega WhatsApp/datos | Media | Alto | Mantener estado honesto; no publicar como «reservable» |
-| Cambios de copy rompen tests | Media | Medio | Regla 2: copy + test en el mismo commit |
-| Limpieza rompe build | Baja | Medio | Ya verificado con build y 16 tests |
-| Pérdida de historial en Lovable | Baja | Alto | Nunca force-push / rebase (regla 3) |
-| `og:image` relativa hasta tener dominio | Alta | Medio | Algunos scrapers exigen URL absoluta; resolver con `siteUrl` |
+| Riesgo                                  | Prob. | Impacto | Mitigación                                                   |
+| --------------------------------------- | ----- | ------- | ------------------------------------------------------------ |
+| Fotos 404 fuera de Lovable              | Alta  | Alto    | Fase 2 antes de cualquier despliegue externo                 |
+| Dueño no entrega WhatsApp/datos         | Media | Alto    | Mantener estado honesto; no publicar como «reservable»       |
+| Cambios de copy rompen tests            | Media | Medio   | Regla 2: copy + test en el mismo commit                      |
+| Limpieza rompe build                    | Baja  | Medio   | Ya verificado con build y 20 tests                           |
+| Pérdida de historial en Lovable         | Baja  | Alto    | Nunca force-push / rebase (regla 3)                          |
+| `og:image` relativa hasta tener dominio | Alta  | Medio   | Algunos scrapers exigen URL absoluta; resolver con `siteUrl` |
 
 ---
 
@@ -174,7 +177,7 @@ Queda **bloqueado por el dueño**: número de WhatsApp, datos de contacto, fotos
 2. WhatsApp abre con mensaje pre-rellenado; email/teléfono visibles.
 3. Fotos servidas desde el propio sitio.
 4. `og:image` absoluta y correcta al compartir en WhatsApp y redes.
-5. Versión en español con `lang` correcto y selector persistente.
+5. Versión en español con `lang` correcto, selector persistente y traducción revisada por el dueño.
 6. Sin componentes ni dependencias sin usar.
 7. Lighthouse móvil ≥ 90 en rendimiento y ≥ 95 en accesibilidad.
 8. Páginas legales y política de cancelación accesibles.
@@ -183,18 +186,23 @@ Queda **bloqueado por el dueño**: número de WhatsApp, datos de contacto, fotos
 
 ## 7. Bitácora de ejecución
 
-| Fecha | Fase | Acción | Resultado |
-| --- | --- | --- | --- |
-| 2026-12-12 | 0 | Plan creado y `git init` + baseline `949d0fc` | ✅ |
-| 2026-12-12 | 0 | Dependencias instaladas (526 paquetes) | ✅ |
-| 2026-12-12 | 0 | Baseline: 13 tests, build OK | ✅ |
-| 2026-12-12 | 3 | `og:image` generada con `scripts/generate-og.py` | ✅ |
-| 2026-12-12 | 3 | OG/Twitter/canonical + JSON-LD en root e index | ✅ |
-| 2026-12-12 | 5 | 46 componentes UI y 14 dependencias eliminadas; poda de 121 paquetes | ✅ |
-| 2026-12-12 | 5 | README y AGENTS.md actualizados al estado real | ✅ |
-| 2026-12-12 | 6 | Menú móvil, skip-link, foco, pausa del carrusel, alts | ✅ |
-| 2026-12-12 | 6 | 3 tests de humo nuevos (16 en total) | ✅ |
-| 2026-12-12 | — | Build final exit 0 y SSR verificado (200, JSON-LD válido) | ✅ |
+| Fecha      | Fase | Acción                                                                | Resultado |
+| ---------- | ---- | --------------------------------------------------------------------- | --------- |
+| 2026-12-12 | 0    | Plan creado y `git init` + baseline `949d0fc`                         | ✅        |
+| 2026-12-12 | 0    | Dependencias instaladas (526 paquetes)                                | ✅        |
+| 2026-12-12 | 0    | Baseline: 13 tests, build OK                                          | ✅        |
+| 2026-12-12 | 3    | `og:image` generada con `scripts/generate-og.py`                      | ✅        |
+| 2026-12-12 | 3    | OG/Twitter/canonical + JSON-LD en root e index                        | ✅        |
+| 2026-12-12 | 5    | 46 componentes UI y 14 dependencias eliminadas; poda de 121 paquetes  | ✅        |
+| 2026-12-12 | 5    | README y AGENTS.md actualizados al estado real                        | ✅        |
+| 2026-12-12 | 6    | Menú móvil, skip-link, foco, pausa del carrusel, alts                 | ✅        |
+| 2026-12-12 | 6    | 3 tests de humo nuevos (16 en total)                                  | ✅        |
+| 2026-12-12 | 4    | `es.ts` completo registrado; selector visible en SSR                  | ✅        |
+| 2026-12-12 | 4    | Detección de navegador + persistencia en `localStorage`               | ✅        |
+| 2026-12-12 | 4    | Mensaje de WhatsApp por idioma y `aria-label` traducidos              | ✅        |
+| 2026-12-12 | 4    | Test de paridad `en`/`es` + 4 tests nuevos (**20** en total)          | ✅        |
+| 2026-12-12 | —    | Build bilingüe y SSR verificado (200, «English»/«Español» en el HTML) | ✅        |
+| 2026-12-12 | —    | Build final exit 0 y SSR verificado (200, JSON-LD válido)             | ✅        |
 
 ### Hallazgos del entorno
 
@@ -207,7 +215,7 @@ Queda **bloqueado por el dueño**: número de WhatsApp, datos de contacto, fotos
   node .output\server\index.mjs
   ```
   El build por defecto (Cloudflare) se publica con Nitro/Wrangler.
-- `@lovable.dev/vite-tanstack-config` emite un aviso sobre `vite-tsconfig-paths`; es una dependencia *peer* de la config, no se puede quitar.
+- `@lovable.dev/vite-tanstack-config` emite un aviso sobre `vite-tsconfig-paths`; es una dependencia _peer_ de la config, no se puede quitar.
 
 ---
 
@@ -243,5 +251,6 @@ scripts/generate-og.py   → genera public/og.jpg
 4. Precio del desayuno y de las aguas termales.
 5. Tarifas en USD, niños y tour privado.
 6. Dominio definitivo y hosting.
-7. ¿El español será idioma principal o secundario?
-8. Fotos originales en alta resolución.
+7. ¿El español será idioma principal o secundario? (hoy `en` es el default SSR y el navegador decide).
+8. Revisar el borrador de traducción `src/content/es.ts` (estilo y nombres locales).
+9. Fotos originales en alta resolución.

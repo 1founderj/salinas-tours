@@ -178,6 +178,8 @@ export const en = {
   booking: {
     label: "BOOKING",
     title: "Book directly via WhatsApp",
+    whatsappMessage:
+      "Hello! I'd like to book the SALINAS 4x4 EXPERIENCE tour (Salinas — Breakfast with Llamas and Alpacas).",
     steps: [
       {
         title: "1 · Message us",
@@ -307,4 +309,14 @@ export const en = {
   },
 } as const;
 
-export type TourContent = typeof en;
+/**
+ * Structural shape of the copy with widened strings, so other languages can
+ * satisfy it without matching the English literals.
+ */
+type Widen<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? readonly Widen<U>[]
+    : { [K in keyof T]: Widen<T[K]> };
+
+export type TourContent = Widen<typeof en>;

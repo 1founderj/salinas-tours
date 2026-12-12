@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { languages, type TourContent, type TourLanguage } from "@/content";
 
 type I18nValue = {
@@ -11,14 +11,49 @@ type I18nValue = {
 
 const I18nContext = createContext<I18nValue | null>(null);
 
+const LANGUAGE_STORAGE_KEY = "salinas-language";
+
+function isRegistered(code: string): boolean {
+  return languages.some((language) => language.code === code);
+}
+
+/** Stored choice first, then the browser language, then the default. */
+function detectLanguage(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (stored && isRegistered(stored)) return stored;
+  } catch {
+    // Storage can be blocked (private mode); fall through to the browser language.
+  }
+  const preferred = window.navigator.language?.slice(0, 2).toLowerCase();
+  return preferred && isRegistered(preferred) ? preferred : null;
+}
+
 /**
  * Minimal i18n provider. The whole copy lives in `src/content/<lang>.ts`,
  * so translating the site means adding one file and registering it in
  * `src/content/index.ts` — no component changes needed.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [code, setCode] = useState(languages[0]?.code ?? "en");
-  const current = languages.find((l) => l.code === code) ?? languages[0];
+  const [code, setCodeState] = useState(languages[0]?.code ?? "en");
+  const current = languages.find((language) => language.code === code) ?? languages[0];
+
+  // Restore the visitor's preference after hydration: the server renders the default language.
+  useEffect(() => {
+    const detected = detectLanguage();
+    if (!detected) return;
+    setCodeState((value) => (value === detected ? value : detected));
+  }, []);
+
+  const setCode = useCallback((next: string) => {
+    setCodeState(next);
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
+    } catch {
+      // Ignore: the switch still applies to the current page view.
+    }
+  }, []);
 
   // Keep <html lang> in sync with the active language (SEO + screen readers).
   useEffect(() => {
@@ -28,6 +63,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [current]);
 
   if (!current) throw new Error("No language registered in src/content/index.ts");
+
   return (
     <I18nContext.Provider value={{ tour: current.tour, code: current.code, setCode, languages }}>
       {children}
