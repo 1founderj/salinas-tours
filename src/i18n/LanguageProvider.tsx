@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { languages, type TourContent, type TourLanguage } from "@/content";
 
 type I18nValue = {
@@ -19,11 +19,17 @@ const I18nContext = createContext<I18nValue | null>(null);
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [code, setCode] = useState(languages[0]?.code ?? "en");
   const current = languages.find((l) => l.code === code) ?? languages[0];
+
+  // Keep <html lang> in sync with the active language (SEO + screen readers).
+  useEffect(() => {
+    if (current && typeof document !== "undefined") {
+      document.documentElement.lang = current.code;
+    }
+  }, [current]);
+
   if (!current) throw new Error("No language registered in src/content/index.ts");
   return (
-    <I18nContext.Provider
-      value={{ tour: current.tour, code: current.code, setCode, languages }}
-    >
+    <I18nContext.Provider value={{ tour: current.tour, code: current.code, setCode, languages }}>
       {children}
     </I18nContext.Provider>
   );

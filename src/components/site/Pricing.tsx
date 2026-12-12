@@ -48,7 +48,10 @@ export function Pricing() {
                 <ul className="mt-5 space-y-4">
                   {pricing.included.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-sm text-volcanic">
-                      <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-altiplano" />
+                      <Check
+                        aria-hidden="true"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-altiplano"
+                      />
                       {item}
                     </li>
                   ))}

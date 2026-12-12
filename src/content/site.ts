@@ -7,6 +7,10 @@
 // ============================================================
 
 export const siteConfig = {
+  // TODO: public domain, no trailing slash (e.g. "https://salinas4x4experience.com").
+  // Required for canonical URLs, og:url and the sitemap. Leave empty until confirmed.
+  siteUrl: "",
+
   // TODO: WhatsApp booking number, international format, digits only (e.g. "51912345678").
   whatsappNumber: "",
 
@@ -26,6 +30,21 @@ export const siteConfig = {
     facebook: "",
   },
 } as const;
+
+/** Canonical base URL without a trailing slash. Empty until the domain is confirmed. */
+export function siteBaseUrl(): string {
+  return siteConfig.siteUrl.replace(/\/+$/, "");
+}
+
+/**
+ * Turns a path into an absolute URL when the domain is known.
+ * Falls back to the path itself so metadata never crashes in local development.
+ */
+export function absoluteUrl(path: string): string {
+  const base = siteBaseUrl();
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return base ? `${base}${normalized}` : normalized;
+}
 
 /**
  * Booking channel for every "Book" button.

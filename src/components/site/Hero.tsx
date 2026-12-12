@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
 
@@ -8,13 +9,19 @@ export function Hero() {
   const { tour } = useI18n();
   const slides = tour.hero.slides;
   const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(true);
   const current = slides[active] ?? slides[0];
 
+  // WCAG 2.2.2: auto-advancing content must be pausable. Honour reduced motion.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, []);
+
+  useEffect(() => {
+    if (!playing || slides.length < 2) return;
     const id = window.setInterval(() => setActive((i) => (i + 1) % slides.length), ROTATE_MS);
     return () => window.clearInterval(id);
-  }, [slides.length]);
+  }, [playing, slides.length]);
 
   if (!current) return null;
 
@@ -32,7 +39,7 @@ export function Hero() {
         >
           <img
             src={slide.image}
-            alt={slide.headline}
+            alt={slide.alt}
             className="h-full w-full object-cover"
             loading={i === 0 ? "eager" : "lazy"}
             fetchPriority={i === 0 ? "high" : "auto"}
@@ -48,15 +55,11 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative mx-auto w-full max-w-6xl px-4 pb-24 pt-32 sm:px-6 md:pb-28">
-        <p className="text-xs font-bold tracking-[0.35em] text-saline/80">
-          {current.label}
-        </p>
+        <p className="text-xs font-bold tracking-[0.35em] text-saline/80">{current.label}</p>
         <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.4rem,7vw,4.75rem)] leading-[1.05] text-saline">
           {current.headline}
         </h1>
-        <p className="mt-5 max-w-xl text-base text-saline/90 sm:text-lg">
-          {current.subheadline}
-        </p>
+        <p className="mt-5 max-w-xl text-base text-saline/90 sm:text-lg">{current.subheadline}</p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <span className="inline-flex items-center rounded-full border border-saline/40 px-4 py-2 text-sm font-bold text-saline">
@@ -82,21 +85,41 @@ export function Hero() {
       </div>
 
       {/* Slide indicators */}
-      <div className="absolute right-4 bottom-6 z-10 flex gap-2 sm:right-6" role="tablist" aria-label="Hero slides">
+      <div
+        className="absolute right-4 bottom-6 z-10 flex items-center gap-1 sm:right-6"
+        role="group"
+        aria-label="Hero slides"
+      >
         {slides.map((slide, i) => (
           <button
             key={slide.headline}
             type="button"
-            role="tab"
-            aria-selected={i === active}
-            aria-label={slide.headline}
+            aria-pressed={i === active}
+            aria-label={`Show slide ${i + 1} of ${slides.length}: ${slide.headline}`}
             onClick={() => setActive(i)}
-            className={cn(
-              "h-2.5 w-2.5 rounded-full border border-saline/70 transition-all",
-              i === active ? "scale-110 bg-saline" : "bg-transparent hover:bg-saline/40",
-            )}
-          />
+            className="group flex h-9 w-9 items-center justify-center rounded-full"
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "h-2.5 w-2.5 rounded-full border border-saline/70 transition-all",
+                i === active ? "scale-110 bg-saline" : "bg-transparent group-hover:bg-saline/40",
+              )}
+            />
+          </button>
         ))}
+        <button
+          type="button"
+          onClick={() => setPlaying((value) => !value)}
+          aria-label={playing ? tour.hero.pauseSlideshow : tour.hero.playSlideshow}
+          className="ml-1 flex h-9 w-9 items-center justify-center rounded-full border border-saline/40 text-saline transition-colors hover:bg-saline/10"
+        >
+          {playing ? (
+            <Pause aria-hidden="true" className="h-4 w-4" />
+          ) : (
+            <Play aria-hidden="true" className="h-4 w-4" />
+          )}
+        </button>
       </div>
 
       {/* Scroll hint */}

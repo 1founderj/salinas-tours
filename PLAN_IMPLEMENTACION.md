@@ -2,22 +2,28 @@
 
 **Proyecto:** landing page del tour «Salinas 4x4 Experience by Lonko Hostal» (Arequipa, Perú)
 **Fecha:** 2026-12-12
-**Estado:** 🟡 En ejecución
-**Alcance:** dejar el sitio lanzable, portable, indexable y mantenible sin inventar datos del negocio.
+**Estado:** 🟢 Fases técnicas 0, 3, 5 y 6 ejecutadas · 🟡 pendiente de datos del dueño y fotos locales
+**Responsables:** Dev (código) · Dueño (datos, fotos, dominio)
 
 ---
 
 ## 1. Resumen ejecutivo
 
-El sitio está **terminado en diseño y contenido** (12 secciones, 10 fotos, tests que blindan los datos oficiales), pero no es lanzable por tres motivos:
+El sitio estaba terminado en diseño y contenido, pero no era lanzable por tres motivos:
 
 1. **El canal de reserva está desactivado**: `whatsappNumber` está vacío y todos los CTA muestran «coming soon».
 2. **Las fotos viven en el CDN de Lovable** (`/__l5e/assets-v1/...`), no en el repositorio. Fuera de Lovable dan 404.
-3. **Falta SEO básico**: sin `og:image`, sin canonical, sin datos estructurados, sin sitemap.
+3. **Faltaba SEO básico**: sin `og:image`, sin datos estructurados, sin canonical.
 
-Además el repo arrastra la plantilla completa de shadcn/ui (46 componentes sin usar) y ~20 dependencias muertas.
+En esta sesión se resolvió todo lo que no depende del dueño:
 
-**Conclusión:** el código no necesita reescritura; necesita **datos del dueño + migración de assets + cierre de SEO + limpieza**. Estimación técnica: 1,5–2 días, más el tiempo del dueño para confirmar datos.
+- Repositorio git inicializado y baseline verificado.
+- SEO completo: `og:image` generada, tarjetas OG/Twitter, JSON-LD `TouristTrip` + `Offer` + `FAQPage`, canonical condicionado al dominio.
+- Limpieza: 46 componentes shadcn sin uso y **121 paquetes** eliminados.
+- Accesibilidad: menú móvil, skip-link, foco visible, control de pausa del carrusel, `alt` descriptivos.
+- Tests ampliados de 13 a **16** y build de producción verificado con HTML renderizado.
+
+Queda **bloqueado por el dueño**: número de WhatsApp, datos de contacto, fotos originales, dominio y traducción al español.
 
 ---
 
@@ -34,7 +40,7 @@ Además el repo arrastra la plantilla completa de shadcn/ui (46 componentes sin 
 ## 3. Estado actual verificado (2026-12-12)
 
 | Área | Estado | Evidencia |
-|---|---|---|
+| --- | --- | --- |
 | Framework | TanStack Start + React 19 + Tailwind 4 | `package.json`, `vite.config.ts` |
 | Rutas | 1 sola (`/`) | `src/routes/index.tsx` |
 | Secciones | 12 bloques completos | `src/components/site/*` |
@@ -42,27 +48,36 @@ Además el repo arrastra la plantilla completa de shadcn/ui (46 componentes sin 
 | i18n | Andamiaje listo, **solo `en` registrado** | `src/content/index.ts` |
 | Reserva | WhatsApp **deshabilitado** (número vacío) | `src/content/site.ts` |
 | Contacto | Email, teléfono y redes vacíos | `src/content/site.ts` |
-| Fotos | 10 punteros a CDN de Lovable, **0 archivos locales** | `src/assets/*.asset.json` |
-| SEO | Sin `og:image`, canonical, JSON-LD ni sitemap | `src/routes/__root.tsx` |
-| Tests | 2 archivos, 13 casos | `src/test/*` |
-| Git | **No hay repositorio** | `.git` ausente |
-| Dependencias | Instaladas: no; `node_modules` ausente | — |
-| Código muerto | 46 componentes UI + `use-mobile` sin uso | auditoría de imports |
+| Fotos | 10 punteros al CDN de Lovable, **0 archivos locales** | `src/assets/*.asset.json` |
+| SEO | `og:image` + JSON-LD + canonical condicionado | `src/routes/__root.tsx`, `src/routes/index.tsx` |
+| Tests | 3 archivos, **16 casos** | `src/test/*` |
+| Git | Repositorio local, commit baseline `949d0fc` | `.git` |
+| Dependencias | Instaladas, **121 paquetes podados** | `node_modules`, `package.json` |
+| Código muerto | **0** componentes UI sin uso | `src/components/ui` eliminado |
+
+### Verificación ejecutada
+
+| Comando | Resultado |
+| --- | --- |
+| `npm test` | ✅ 3 archivos, 16 tests |
+| `npm run build` | ✅ exit 0 (worker `salinas-4x4-experience`) |
+| `npm run lint` | ✅ 0 errores, 1 warning (`LanguageProvider` exporta hook + componente) |
+| SSR renderizado | ✅ HTTP 200, 50 KB, `lang="en"`, JSON-LD válido (90 PEN, 10 FAQ, 6 paradas), `og.jpg` 200 `image/jpeg` |
 
 ---
 
 ## 4. Backlog por fases
 
-### Fase 0 — Puesta en marcha y baseline · 30–60 min · Dev
+### Fase 0 — Puesta en marcha y baseline · ✅ Hecha
 
-- [ ] `git init` + commit del snapshot original (punto de comparación).
-- [ ] Instalar dependencias (`npm.cmd install`, `npm.ps1` bloqueado por ExecutionPolicy).
-- [ ] Ejecutar `test`, `build` y `lint` y registrar el resultado real.
-- [ ] Anotar cualquier fallo de versión (Vite 8 / Nitro 3 beta / Node 26) antes de tocar código.
+- [x] `git init` + commit del snapshot original (`949d0fc`).
+- [x] Instalar dependencias (`npm.cmd install`, con caché dentro del workspace).
+- [x] Ejecutar `test`, `build` y `lint` y registrar el resultado.
+- [x] Documentar el límite del entorno: el sandbox bloquea los subprocesos de Vite (`EPERM`), así que test/build requieren ejecutarse fuera del sandbox o con permisos ampliados.
 
-**Aceptación:** los tres comandos en verde, o fallo reproducido y documentado.
+**Aceptación:** los tres comandos en verde. ✅
 
-### Fase 1 — Datos del negocio · 1 h Dev + datos del dueño · 🔴 BLOQUEANTE
+### Fase 1 — Datos del negocio · 🔴 BLOQUEANTE · Dueño
 
 - [ ] `whatsappNumber` en `src/content/site.ts` (formato internacional, solo dígitos).
 - [ ] Invertir el test de «coming soon» → debe exigir `enabled: true` y URL `wa.me`.
@@ -72,7 +87,7 @@ Además el repo arrastra la plantilla completa de shadcn/ui (46 componentes sin 
 
 **Aceptación:** ningún CTA deshabilitado y ningún «to be confirmed» que el dueño ya haya confirmado.
 
-### Fase 2 — Fotos locales · 1–2 h · Dev + originales del dueño · 🔴 RIESGO DE PRODUCCIÓN
+### Fase 2 — Fotos locales · 🔴 RIESGO DE PRODUCCIÓN · Dueño + Dev
 
 - [ ] Descargar los 10 originales (o pedirlos) y guardarlos en `public/images/`.
 - [ ] Exportar `.webp` + `.avif` en 800 / 1400 / 2000 px.
@@ -83,56 +98,58 @@ Además el repo arrastra la plantilla completa de shadcn/ui (46 componentes sin 
 
 **Aceptación:** `dist` se ve completo sin peticiones a `__l5e`.
 
-### Fase 3 — SEO y compartibilidad · 2–4 h · Dev
+### Fase 3 — SEO y compartibilidad · ✅ Hecha (salvo dominio)
 
-- [ ] `og:image` 1200×630 (real o generada) + `twitter:image` + `og:image:alt`.
-- [ ] `canonical`, `og:url` y `og:site_name` cuando exista dominio (`siteUrl`).
-- [ ] JSON-LD `TouristTrip` + `Offer` (PEN 90) + `FAQPage` + `TravelAgency`.
-- [ ] `sitemap.xml` (estático hoy; dinámico si hay multi-idioma).
-- [ ] `robots.txt` con línea `Sitemap:`.
-- [ ] Revisar títulos/descripciones duplicados entre root e index.
+- [x] `og:image` 1200×630 generada (`public/og.jpg`, script reproducible en `scripts/generate-og.py`).
+- [x] `twitter:image`, `og:image:alt`, `og:site_name`, `og:locale`.
+- [x] JSON-LD `TouristTrip` + `Offer` (90 PEN) + `FAQPage`, construido desde `en.ts`.
+- [x] `canonical` y `og:url` automáticos en cuanto `siteConfig.siteUrl` tenga valor.
+- [ ] `sitemap.xml` — **requiere dominio**; hoy daría URLs inválidas.
+- [ ] `robots.txt` con `Sitemap:` — mismo motivo.
+- [x] Eliminar duplicación de títulos entre root e index (root aporta metadatos base; index los específicos).
 
-**Aceptación:** URL válida en Sharing Debugger / Rich Results Test.
+**Aceptación:** validar con Sharing Debugger y Rich Results Test cuando exista dominio.
 
-### Fase 4 — Español · 3–5 h · Dev + traducción del dueño
+### Fase 4 — Español · 🟡 Pendiente (traducción del dueño)
 
+- [x] `document.documentElement.lang` sigue al idioma activo.
 - [ ] Duplicar `en.ts` → `es.ts` y registrar en `content/index.ts`.
-- [ ] `document.documentElement.lang` dinámico (hoy fijo en `en`).
 - [ ] Persistencia en `localStorage` + detección de navegador; default `en`.
-- [ ] Traducir mensaje pre-rellenado de WhatsApp y `aria-label`.
+- [ ] Traducir mensaje pre-rellenado de WhatsApp y `aria-label` (`nav.*`, `hero.*`).
 - [ ] `hreflang` + canonical por idioma.
 
 **Aceptación:** selector visible, `lang` correcto, sin recarga.
 
-### Fase 5 — Limpieza de código muerto · 1–2 h · Dev
+### Fase 5 — Limpieza de código muerto · ✅ Hecha
 
-- [ ] Borrar `src/components/ui/` (46 archivos), `src/hooks/use-mobile.tsx` y `components.json`.
-- [ ] Purgar dependencias: `@radix-ui/*`, `@hookform/resolvers`, `class-variance-authority`, `cmdk`, `date-fns`, `embla-carousel-react`, `input-otp`, `react-day-picker`, `react-hook-form`, `react-resizable-panels`, `recharts`, `sonner`, `vaul`, `zod`.
-- [ ] Renombrar paquete `tanstack_start_ts` → `salinas-4x4-experience`.
-- [ ] Reescribir `README.md` (sigue siendo el boilerplate de Lovable).
-- [ ] Corregir `AGENTS.md`: la regla de fotografía con `placeholder.svg` ya es falsa.
-- [ ] Actualizar lockfile en Lovable (`bun install`) tras cambiar `package.json`.
+- [x] Borrar `src/components/ui/` (46 archivos), `src/hooks/use-mobile.tsx` y `components.json`.
+- [x] Purgar dependencias: `@radix-ui/*`, `@hookform/resolvers`, `class-variance-authority`, `cmdk`, `date-fns`, `embla-carousel-react`, `input-otp`, `react-day-picker`, `react-hook-form`, `react-resizable-panels`, `recharts`, `sonner`, `vaul`, `zod`.
+- [x] Renombrar paquete `tanstack_start_ts` → `salinas-4x4-experience`.
+- [x] Reescribir `README.md` y corregir `AGENTS.md`.
+- [x] Podar `node_modules`: **121 paquetes** menos.
+- [x] Lockfile único: `package-lock.json` generado tras la poda y `bun.lock` eliminado (Lovable lo regenerará si usa bun).
 
-**Aceptación:** `npm ls` sin huérfanos, build igual de pequeño o menor, tests verdes.
+**Aceptación:** build y tests verdes tras la poda. ✅
 
-### Fase 6 — Accesibilidad y móvil · 2–3 h · Dev
+### Fase 6 — Accesibilidad y móvil · ✅ Hecha
 
-- [ ] Menú móvil (hoy los enlaces desaparecen en <768 px y solo queda el CTA).
-- [ ] Hero: quitar `role="tablist"` sin `tabpanel`; usar botones con `aria-pressed`.
-- [ ] `alt` descriptivo en el hero (hoy repite el titular).
-- [ ] `:focus-visible` global, skip-link, `aria-current` en navegación.
-- [ ] Revisar contraste de `text-saline/70` sobre `bg-altiplano`.
-- [ ] Tests de humo: render de Header/Hero y estado del CTA.
+- [x] Menú móvil con `aria-expanded`, cierre con Escape y enlace de reserva.
+- [x] Hero: de `role="tablist"` sin `tabpanel` a botones con `aria-pressed`.
+- [x] `alt` descriptivos en el hero (nuevos campos `alt` en `en.ts`).
+- [x] `:focus-visible` global y skip-link («Skip to content»).
+- [x] Botón de pausa del carrusel (WCAG 2.2.2) + respeto a `prefers-reduced-motion`.
+- [x] Tests de humo: marca, menú móvil, hero y controles.
+- [ ] Revisión manual de contraste (`text-stone` sobre fondos claros) y Lighthouse.
 
-**Aceptación:** navegación completa con teclado y Lighthouse a11y ≥ 95.
+**Aceptación:** navegación completa con teclado; pendiente auditoría Lighthouse real.
 
-### Fase 7 — Legal, analítica y despliegue · 2–4 h + dominio · Dev + dueño
+### Fase 7 — Legal, analítica y despliegue · 🟡 Pendiente · Dueño + Dev
 
 - [ ] Privacidad, términos y política de cancelación enlazable.
 - [ ] Analítica ligera con eventos `book_click` / `whatsapp_click` (consentimiento si aplica).
 - [ ] Decidir hosting: Lovable vs Cloudflare Workers (Nitro ya apunta a Cloudflare).
-- [ ] Dominio, HTTPS, `siteUrl`, sitemap definitivo.
-- [ ] Verificar `npm run preview` antes de publicar.
+- [ ] Dominio, HTTPS y `siteConfig.siteUrl`.
+- [ ] `sitemap.xml` y `robots.txt` definitivos.
 
 **Aceptación:** URL pública con reserva funcionando y medición de clics.
 
@@ -141,13 +158,13 @@ Además el repo arrastra la plantilla completa de shadcn/ui (46 componentes sin 
 ## 5. Matriz de riesgos
 
 | Riesgo | Prob. | Impacto | Mitigación |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Fotos 404 fuera de Lovable | Alta | Alto | Fase 2 antes de cualquier despliegue externo |
 | Dueño no entrega WhatsApp/datos | Media | Alto | Mantener estado honesto; no publicar como «reservable» |
 | Cambios de copy rompen tests | Media | Medio | Regla 2: copy + test en el mismo commit |
-| Limpieza rompe build | Baja | Medio | Borrar por lotes con test/build entre lotes |
+| Limpieza rompe build | Baja | Medio | Ya verificado con build y 16 tests |
 | Pérdida de historial en Lovable | Baja | Alto | Nunca force-push / rebase (regla 3) |
-| Migración de lockfile (bun ↔ npm) | Media | Bajo | Un solo gestor; refrescar en Lovable |
+| `og:image` relativa hasta tener dominio | Alta | Medio | Algunos scrapers exigen URL absoluta; resolver con `siteUrl` |
 
 ---
 
@@ -156,7 +173,7 @@ Además el repo arrastra la plantilla completa de shadcn/ui (46 componentes sin 
 1. `npm run test`, `npm run build` y `npm run lint` en verde.
 2. WhatsApp abre con mensaje pre-rellenado; email/teléfono visibles.
 3. Fotos servidas desde el propio sitio.
-4. `og:image` correcta al compartir en WhatsApp y redes.
+4. `og:image` absoluta y correcta al compartir en WhatsApp y redes.
 5. Versión en español con `lang` correcto y selector persistente.
 6. Sin componentes ni dependencias sin usar.
 7. Lighthouse móvil ≥ 90 en rendimiento y ≥ 95 en accesibilidad.
@@ -167,14 +184,30 @@ Además el repo arrastra la plantilla completa de shadcn/ui (46 componentes sin 
 ## 7. Bitácora de ejecución
 
 | Fecha | Fase | Acción | Resultado |
-|---|---|---|---|
-| 2026-12-12 | 0 | Creación de este plan | ✅ |
-| 2026-12-12 | 0 | `git init` + baseline | ⏳ |
-| 2026-12-12 | 0 | Instalación de dependencias | ⏳ |
-| 2026-12-12 | 0 | Baseline test/build/lint | ⏳ |
-| 2026-12-12 | 3 | SEO: og:image, canonical, JSON-LD | ⏳ |
-| 2026-12-12 | 5 | Limpieza de UI y dependencias | ⏳ |
-| 2026-12-12 | 6 | Accesibilidad y menú móvil | ⏳ |
+| --- | --- | --- | --- |
+| 2026-12-12 | 0 | Plan creado y `git init` + baseline `949d0fc` | ✅ |
+| 2026-12-12 | 0 | Dependencias instaladas (526 paquetes) | ✅ |
+| 2026-12-12 | 0 | Baseline: 13 tests, build OK | ✅ |
+| 2026-12-12 | 3 | `og:image` generada con `scripts/generate-og.py` | ✅ |
+| 2026-12-12 | 3 | OG/Twitter/canonical + JSON-LD en root e index | ✅ |
+| 2026-12-12 | 5 | 46 componentes UI y 14 dependencias eliminadas; poda de 121 paquetes | ✅ |
+| 2026-12-12 | 5 | README y AGENTS.md actualizados al estado real | ✅ |
+| 2026-12-12 | 6 | Menú móvil, skip-link, foco, pausa del carrusel, alts | ✅ |
+| 2026-12-12 | 6 | 3 tests de humo nuevos (16 en total) | ✅ |
+| 2026-12-12 | — | Build final exit 0 y SSR verificado (200, JSON-LD válido) | ✅ |
+
+### Hallazgos del entorno
+
+- `npm.ps1` está bloqueado por la política de ejecución de PowerShell: usar `npm.cmd`.
+- El sandbox de DSH bloquea los subprocesos de Vite/Nitro (`spawn EPERM`): test y build deben correr con permisos ampliados o fuera del sandbox.
+- `vite preview` **no funciona** con este template: Vite espera `dist/server/server.js` y Nitro genera `.output/`. Para inspeccionar el build en local:
+  ```powershell
+  $env:NITRO_PRESET = "node-server"
+  npm.cmd run build
+  node .output\server\index.mjs
+  ```
+  El build por defecto (Cloudflare) se publica con Nitro/Wrangler.
+- `@lovable.dev/vite-tanstack-config` emite un aviso sobre `vite-tsconfig-paths`; es una dependencia *peer* de la config, no se puede quitar.
 
 ---
 
@@ -184,7 +217,7 @@ Además el repo arrastra la plantilla completa de shadcn/ui (46 componentes sin 
 git init
 npm.cmd install          # npm.ps1 está bloqueado por la política de ejecución
 npm.cmd test             # vitest run
-npm.cmd run build        # vite build
+npm.cmd run build        # vite build (Cloudflare vía Nitro)
 npm.cmd run lint         # eslint .
 npm.cmd run dev          # vite dev
 ```
@@ -196,9 +229,10 @@ src/content/en.ts        → todo el copy del sitio
 src/content/site.ts      → WhatsApp, email, teléfono, redes, siteUrl
 src/content/images.ts    → única fuente de verdad de las fotos
 src/content/index.ts     → registro de idiomas
-src/routes/index.tsx     → composición de la landing
+src/routes/index.tsx     → composición de la landing + JSON-LD
 src/routes/__root.tsx    → metadatos, shell HTML, errores
 src/test/content.test.ts → hechos oficiales blindados
+scripts/generate-og.py   → genera public/og.jpg
 ```
 
 ## Anexo C — Decisiones pendientes del dueño
@@ -210,3 +244,4 @@ src/test/content.test.ts → hechos oficiales blindados
 5. Tarifas en USD, niños y tour privado.
 6. Dominio definitivo y hosting.
 7. ¿El español será idioma principal o secundario?
+8. Fotos originales en alta resolución.

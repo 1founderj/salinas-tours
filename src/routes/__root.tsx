@@ -12,6 +12,12 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { absoluteUrl, siteBaseUrl } from "@/content/site";
+
+const OG_IMAGE = absoluteUrl("/og.jpg");
+const OG_IMAGE_ALT =
+  "Salinas 4x4 Experience — a 4x4 tour to the Salinas salt lagoon from Arequipa, Peru";
+const CANONICAL_URL = siteBaseUrl() ? absoluteUrl("/") : "";
 
 function NotFoundComponent() {
   return (
@@ -91,9 +97,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "A premium 4x4 morning tour from Arequipa to the Salinas salt lagoon: breakfast with llamas and alpacas, flamingos and Andean volcanoes.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Salinas 4x4 Experience" },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
+      ...(CANONICAL_URL ? [{ property: "og:url", content: CANONICAL_URL }] : []),
     ],
     links: [
+      ...(CANONICAL_URL ? [{ rel: "canonical", href: CANONICAL_URL }] : []),
       {
         rel: "stylesheet",
         href: appCss,

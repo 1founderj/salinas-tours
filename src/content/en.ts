@@ -23,6 +23,11 @@ export const en = {
     price: "Price",
     faq: "FAQ",
     book: "Book now",
+    mainLabel: "Main",
+    mobileLabel: "Mobile",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    skipToContent: "Skip to content",
   },
   hero: {
     slides: [
@@ -31,6 +36,7 @@ export const en = {
         headline: "A Morning Beyond the Ordinary",
         subheadline:
           "A 4x4 journey to the salt flats, Andean wildlife and a breakfast surrounded by llamas and alpacas.",
+        alt: "A 4x4 vehicle on a rocky Andean track surrounded by stone formations",
         image: images.heroStoneForest,
       },
       {
@@ -38,6 +44,7 @@ export const en = {
         headline: "Wake Up Above the Ordinary",
         subheadline:
           "Sunrise over the Salinas salt lagoon, flamingos on the water and a local breakfast in the company of llamas and alpacas.",
+        alt: "A 4x4 driving along an open Andean road with snow-capped volcanoes on the horizon",
         image: images.heroRoadVolcanoes,
       },
     ],
@@ -46,6 +53,8 @@ export const en = {
     ctaPrimary: "Book Your Experience",
     ctaSecondary: "Explore the Journey",
     scrollHint: "Scroll to explore",
+    pauseSlideshow: "Pause slideshow",
+    playSlideshow: "Play slideshow",
   },
   intro: {
     label: "THE EXPERIENCE",
@@ -194,8 +203,7 @@ export const en = {
     ],
     cta: "Book on WhatsApp",
     ctaPending: "WhatsApp booking coming soon",
-    pendingNote:
-      "Our WhatsApp booking line is being set up and will be available here very soon.",
+    pendingNote: "Our WhatsApp booking line is being set up and will be available here very soon.",
   },
   tips: {
     label: "ESSENTIAL TRAVEL TIPS",
@@ -292,7 +300,8 @@ export const en = {
     contactTitle: "Contact",
     contactPending: "WhatsApp, email and phone — coming soon.",
     legalTitle: "Booking policy",
-    legal: "Full payment in advance. Confirmed after payment. Cancellations under 24 hours are not refundable.",
+    legal:
+      "Full payment in advance. Confirmed after payment. Cancellations under 24 hours are not refundable.",
     rights: "All rights reserved.",
     creditLine: "All photographs on this page are original images from our tours.",
   },

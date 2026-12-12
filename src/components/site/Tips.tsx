@@ -22,8 +22,14 @@ export function Tips() {
                 <h3 className="text-lg font-bold text-volcanic">{item.title}</h3>
                 <ul className="mt-4 space-y-3">
                   {item.points.map((point) => (
-                    <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-stone">
-                      <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-terracotta" />
+                    <li
+                      key={point}
+                      className="flex items-start gap-3 text-sm leading-relaxed text-stone"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-terracotta"
+                      />
                       {point}
                     </li>
                   ))}

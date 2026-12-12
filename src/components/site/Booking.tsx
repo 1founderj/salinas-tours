@@ -45,7 +45,10 @@ export function Booking() {
               <ul className="mt-4 space-y-3">
                 {booking.info.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-saline/80">
-                    <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-terracotta" />
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-terracotta"
+                    />
                     {item}
                   </li>
                 ))}

@@ -170,6 +170,12 @@
   section[id] {
     scroll-margin-top: 4.5rem;
   }
+
+  /* Keyboard focus must stay visible on every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+  }
 }
 
 /* Scroll-reveal animation, activated by IntersectionObserver (Reveal.tsx) */

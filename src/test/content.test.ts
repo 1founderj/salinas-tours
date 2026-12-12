@@ -49,9 +49,7 @@ describe("official tour content", () => {
   });
 
   it("never guarantees flamingos", () => {
-    expect(en.faq.items.find((i) => i.q.includes("flamingos"))?.a).toMatch(
-      /never guaranteed/i,
-    );
+    expect(en.faq.items.find((i) => i.q.includes("flamingos"))?.a).toMatch(/never guaranteed/i);
   });
 
   it("renders both hero headlines", () => {
