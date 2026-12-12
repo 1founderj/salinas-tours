@@ -1,4 +1,5 @@
 import { useI18n } from "@/i18n/LanguageProvider";
+import { bookingLink, siteConfig } from "@/content/site";
 import logoAsset from "@/assets/lonko-hostel-logo.png.asset.json";
 
 const NAV = [
@@ -12,6 +13,7 @@ const NAV = [
 export function Footer() {
   const { tour } = useI18n();
   const year = new Date().getFullYear();
+  const link = bookingLink(tour.booking.whatsappMessage);
 
   return (
     <footer className="bg-volcanic pt-16 pb-10 text-saline">
@@ -61,7 +63,20 @@ export function Footer() {
             <h3 className="text-xs font-bold tracking-[0.25em] text-saline/50 uppercase">
               {tour.footer.contactTitle}
             </h3>
-            <p className="mt-4 text-sm text-saline/70">{tour.footer.contactPending}</p>
+            <div className="mt-4 text-sm text-saline/70">
+              {link.enabled ? (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-saline underline decoration-terracotta underline-offset-4 transition-colors hover:text-terracotta"
+                >
+                  {tour.footer.contactWhatsapp}: {siteConfig.whatsappDisplay}
+                </a>
+              ) : (
+                <p>{tour.footer.contactPending}</p>
+              )}
+            </div>
             <h3 className="mt-8 text-xs font-bold tracking-[0.25em] text-saline/50 uppercase">
               {tour.footer.legalTitle}
             </h3>

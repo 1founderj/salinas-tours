@@ -301,6 +301,7 @@ export const es: TourContent = {
       "Un tour de una mañana en 4x4 desde Arequipa a la laguna de Salinas, con llamas, alpacas y flamencos.",
     navTitle: "Explora",
     contactTitle: "Contacto",
+    contactWhatsapp: "WhatsApp",
     contactPending: "WhatsApp, correo y teléfono — próximamente.",
     legalTitle: "Política de reserva",
     legal:

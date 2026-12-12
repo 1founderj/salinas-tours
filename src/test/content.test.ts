@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { en } from "@/content/en";
-import { bookingLink, siteConfig } from "@/content/site";
+import { bookingLink, absoluteUrl, siteBaseUrl, siteConfig } from "@/content/site";
 
 // Official tour facts the owner confirmed — the site must never drift from these.
 describe("official tour content", () => {
@@ -80,10 +80,25 @@ describe("photography", () => {
 });
 
 describe("booking channel", () => {
-  it("is disabled (coming soon) until the WhatsApp number is set", () => {
-    expect(siteConfig.whatsappNumber).toBe("");
+  it("opens WhatsApp with the prefilled English message", () => {
+    expect(siteConfig.whatsappNumber).toBe("51967747733");
     const link = bookingLink();
-    expect(link.enabled).toBe(false);
-    expect(link.href).toBe("#booking");
+    expect(link.enabled).toBe(true);
+    expect(link.href).toBe(
+      `https://wa.me/51967747733?text=${encodeURIComponent(siteConfig.whatsappMessage)}`,
+    );
+  });
+
+  it("accepts a localized prefilled message", () => {
+    const message = "¡Hola! Quisiera reservar el tour.";
+    expect(bookingLink(message).href).toContain(encodeURIComponent(message));
+  });
+});
+
+describe("site configuration", () => {
+  it("uses the confirmed domain for absolute URLs", () => {
+    expect(siteConfig.siteUrl).toBe("https://www.tourlagunadesalinas.com");
+    expect(siteBaseUrl()).toBe("https://www.tourlagunadesalinas.com");
+    expect(absoluteUrl("/og.jpg")).toBe("https://www.tourlagunadesalinas.com/og.jpg");
   });
 });

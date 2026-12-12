@@ -300,6 +300,7 @@ export const en = {
       "A 4x4 morning tour from Arequipa to the Salinas salt lagoon, with llamas, alpacas and flamingos.",
     navTitle: "Explore",
     contactTitle: "Contact",
+    contactWhatsapp: "WhatsApp",
     contactPending: "WhatsApp, email and phone — coming soon.",
     legalTitle: "Booking policy",
     legal:

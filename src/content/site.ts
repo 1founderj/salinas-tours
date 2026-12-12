@@ -7,14 +7,16 @@
 // ============================================================
 
 export const siteConfig = {
-  // TODO: public domain, no trailing slash (e.g. "https://salinas4x4experience.com").
-  // Required for canonical URLs, og:url and the sitemap. Leave empty until confirmed.
-  siteUrl: "",
+  // Public domain, no trailing slash. Drives canonical URLs, og:url and the sitemap.
+  siteUrl: "https://www.tourlagunadesalinas.com",
 
-  // TODO: WhatsApp booking number, international format, digits only (e.g. "51912345678").
-  whatsappNumber: "",
+  // WhatsApp booking number, international format, digits only.
+  whatsappNumber: "51967747733",
 
-  // Prefilled message when the WhatsApp chat opens.
+  // Human-readable number for the footer contact block.
+  whatsappDisplay: "+51 967 747 733",
+
+  // Prefilled message when the WhatsApp chat opens (English default).
   whatsappMessage:
     "Hello! I'd like to book the SALINAS 4x4 EXPERIENCE tour (Salinas — Breakfast with Llamas and Alpacas).",
 
@@ -31,7 +33,7 @@ export const siteConfig = {
   },
 } as const;
 
-/** Canonical base URL without a trailing slash. Empty until the domain is confirmed. */
+/** Canonical base URL without a trailing slash. */
 export function siteBaseUrl(): string {
   return siteConfig.siteUrl.replace(/\/+$/, "");
 }

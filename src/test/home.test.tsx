@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { beforeEach, describe, expect, it } from "vitest";
 
+import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
@@ -16,11 +17,24 @@ beforeEach(() => {
 });
 
 describe("home page smoke tests", () => {
-  it("renders the brand and a booking entry point in the header", () => {
+  it("renders the brand and a working WhatsApp booking entry point", () => {
     renderWithI18n(<Header />);
 
     expect(screen.getByText("SALINAS 4x4 EXPERIENCE")).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /book now/i }).length).toBeGreaterThan(0);
+
+    const bookLinks = screen.getAllByRole("link", { name: /book now/i });
+    expect(bookLinks.length).toBeGreaterThan(0);
+    for (const link of bookLinks) {
+      expect(link.getAttribute("href")).toContain("https://wa.me/51967747733");
+    }
+  });
+
+  it("shows the confirmed WhatsApp number in the footer", () => {
+    renderWithI18n(<Footer />);
+
+    const link = screen.getByRole("link", { name: /whatsapp/i });
+    expect(link.getAttribute("href")).toContain("https://wa.me/51967747733");
+    expect(link).toHaveTextContent("+51 967 747 733");
   });
 
   it("opens and closes the mobile navigation panel", async () => {

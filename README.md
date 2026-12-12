@@ -4,7 +4,8 @@ Landing page for the **Salinas 4x4 Experience by Lonko Hostal**: a sunrise 4x4 t
 
 - **Stack:** TanStack Start (SSR) + TanStack Router, React 19, TypeScript, Tailwind CSS 4, Vite 8, Nitro.
 - **One route:** `/` renders the whole landing page.
-- **No backend:** booking is a WhatsApp deep link (`src/content/site.ts`), currently disabled until the owner provides a number.
+- **No backend:** booking is a WhatsApp deep link (`src/content/site.ts`) to **+51 967 747 733**, with a prefilled message per language.
+- **Domain:** `https://www.tourlagunadesalinas.com` (canonical, `og:url`, JSON-LD and sitemap).
 - **Plan and status:** see [`PLAN_IMPLEMENTACION.md`](./PLAN_IMPLEMENTACION.md).
 
 ## Getting started
@@ -43,7 +44,7 @@ npm run format    # Prettier write
 
 English (`en`) is the default and is what the server renders. Spanish (`es`) is registered as a draft translation; the switcher appears automatically because there are two languages. The visitor's choice is stored in `localStorage` and, on the first visit, the browser language decides when it matches a registered locale. `<html lang>` follows the active language.
 
-Because the language is client state on a single URL, `hreflang`/per-locale canonical tags need URL-based locales (`/es`) — pending along with the final domain.
+Because the language is client state on a single URL, `hreflang`/per-locale canonical tags need URL-based locales (`/es`) — still pending.
 
 To add another language:
 
@@ -61,7 +62,7 @@ The ten original photos are still CDN pointers created with `lovable-assets` (`s
 
 ## Deployment
 
-The build targets Cloudflare Workers via Nitro (`cloudflare-module` preset) by default through `@lovable.dev/vite-tanstack-config`. Set `siteConfig.siteUrl` in `src/content/site.ts` once the final domain exists — canonical URLs, `og:url` and the sitemap depend on it.
+The build targets Cloudflare Workers via Nitro (`cloudflare-module` preset) by default through `@lovable.dev/vite-tanstack-config`. The public domain is set in `siteConfig.siteUrl` (`src/content/site.ts`); `public/sitemap.xml` and the `Sitemap:` line in `public/robots.txt` must match it if the domain ever changes. After deploying, validate the URL in the Sharing Debugger and Rich Results Test and submit the sitemap in Search Console.
 
 `vite preview` does not work with this template: Vite expects `dist/server/server.js` while Nitro writes to `.output/`. To inspect the production SSR locally, build with the Node preset:
 
